@@ -263,7 +263,7 @@
             <p class="restaurant-description">${escapeHtml(description)}</p>
             ${distance ? '<span class="distance-label">' + escapeHtml(distance) + " de ti</span>" : ""}
             ${menuUrl
-              ? '<a class="menu-link" href="' + escapeHtml(menuUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(menuLabel) + '</a>'
+              ? '<a class="menu-link" href="' + escapeHtml(menuUrl) + '" target="_self">' + escapeHtml(menuLabel) + '</a>'
               : '<span class="distance-label">Menú no disponible</span>'}
           </div>
         </div>
@@ -417,7 +417,7 @@
       const marker = L.marker([latitude, longitude]).addTo(state.map);
       const menuUrl = safeUrl(branch.menuUrl);
       const link = menuUrl
-        ? '<br><a href="' + escapeHtml(menuUrl) + '" target="_blank" rel="noopener noreferrer">Ver menú</a>'
+        ? '<br><a href="' + escapeHtml(menuUrl) + '" target="_self">Ver menú</a>'
         : "";
 
       marker.bindPopup(
