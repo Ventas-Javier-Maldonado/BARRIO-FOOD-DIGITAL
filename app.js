@@ -372,8 +372,8 @@
   const regionalSearchAliases = {
     "Tepic": "Tepic Nayarit",
     "Puerto Vallarta": "Puerto Vallarta Vallarta Jalisco bahia de banderas region bahia",
-    "Riviera Nayarit": "Riviera Nayarit Compostela Las Varas La Peñita de Jaltemba Rincon de Guayabitos Guayabitos Chacala Los Ayala Monteon Lo de Marcos San Pancho San Francisco Sayulita Punta de Mita Punta Mita Higuera Blanca La Cruz de Huanacaxtle Cruz de Huanacaxtle Bucerias Mezcales Jarretaderas Nuevo Nayarit Bahia de Banderas",
-    "Bahía de Banderas": "Bahia de Banderas Bucerias Mezcales Jarretaderas San Vicente San Jose del Valle San Juan de Abajo San Juan San Ignacio Valle de Banderas El Porvenir El Colomo Mezcalitos La Cruz de Huanacaxtle Punta de Mita Sayulita San Pancho Lo de Marcos"
+    "Riviera Nayarit": "Riviera Nayarit Compostela Las Varas La Peñita de Jaltemba Rincon de Guayabitos Guayabitos Chacala Los Ayala Monteon Lo de Marcos San Pancho San Francisco Sayulita Punta de Mita Punta Mita Higuera Blanca La Cruz de Huanacaxtle Cruz de Huanacaxtle Bucerias Mezcales Mezacales Jarretaderas Nuevo Nayarit Bahia de Banderas",
+    "Bahía de Banderas": "Bahia de Banderas Bucerias Mezcales Jarretaderas San Vicente San Jose del Valle San Juan de Abajo San Juan San Juen San Ignacio Valle de Banderas El Porvenir El Colomo Mezcalitos La Cruz de Huanacaxtle Punta de Mita Sayulita San Pancho Lo de Marcos"
   };
 
   function matchesRestaurantSearch(restaurant, term) {
