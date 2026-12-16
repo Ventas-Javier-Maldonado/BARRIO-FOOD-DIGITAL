@@ -11,6 +11,8 @@ on:
       - "styles.css"
       - "app.js"
       - "config.js"
+      - "icon-192.png"
+      - "icon-512.png"
       - ".github/workflows/android-apk.yml"
 
 permissions:
@@ -51,6 +53,33 @@ jobs:
           npx cap init "Barrio Food Digital" mx.barriodigital.food --web-dir www
           npx cap add android
           npx cap sync android
+
+      - name: Integrar icono de Barrio Food en Android
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+
+          test -f icon-192.png
+          test -f icon-512.png
+
+          for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            case "$density" in
+              mdpi) size=48 ;;
+              hdpi) size=72 ;;
+              xhdpi) size=96 ;;
+              xxhdpi) size=144 ;;
+              xxxhdpi) size=192 ;;
+            esac
+
+            mkdir -p "android/app/src/main/res/mipmap-$density"
+            convert icon-512.png -resize "${size}x${size}" "android/app/src/main/res/mipmap-$density/ic_launcher.png"
+            convert icon-512.png -resize "${size}x${size}" "android/app/src/main/res/mipmap-$density/ic_launcher_round.png"
+          done
+
+          # Se retiran los iconos adaptativos de muestra de Capacitor
+          # para que Android utilice los PNG de Barrio Food generados arriba.
+          rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
 
       - name: Compilar APK de prueba
         run: |
