@@ -1170,3 +1170,59 @@ a {
     font-size: 7px;
   }
 }
+
+
+/* EL DULCE SUEÑO · identidad Coffee & Desserts dentro del directorio */
+.restaurant-theme-dulce-sueno {
+  border-color: rgba(201, 85, 131, .58);
+  background: #3b2131;
+  box-shadow: 0 12px 28px rgba(83, 25, 56, .22);
+}
+
+.restaurant-theme-dulce-sueno .restaurant-cover {
+  background: linear-gradient(135deg, #873454, #1f5658);
+}
+
+.restaurant-theme-dulce-sueno .restaurant-cover-image {
+  object-position: center 43%;
+}
+
+.restaurant-theme-dulce-sueno .restaurant-card-shade {
+  background: linear-gradient(90deg, rgba(42, 13, 31, .91) 0%, rgba(57, 20, 42, .73) 43%, rgba(40, 28, 43, .16) 100%);
+}
+
+.restaurant-theme-dulce-sueno .restaurant-logo {
+  border-color: #f1b5d0;
+  box-shadow: 0 7px 22px rgba(201, 72, 142, .36);
+}
+
+.restaurant-theme-dulce-sueno .restaurant-category {
+  color: #83e6e3;
+}
+
+.restaurant-theme-dulce-sueno .restaurant-card-copy h3 {
+  color: #fff8fb;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(19px, 1.8vw, 24px);
+  letter-spacing: 0;
+}
+
+.restaurant-theme-dulce-sueno .restaurant-description {
+  color: #f8eaf0;
+}
+
+.restaurant-theme-dulce-sueno .menu-link {
+  border-color: #edb0cb;
+  background: #b32768;
+  color: #ffffff;
+}
+
+.restaurant-theme-dulce-sueno .menu-link:hover {
+  background: #d34d8c;
+}
+
+.restaurant-theme-dulce-sueno .demo-tag {
+  border-color: rgba(131, 230, 227, .9);
+  background: rgba(155, 56, 92, .96);
+  color: #ffffff;
+}
