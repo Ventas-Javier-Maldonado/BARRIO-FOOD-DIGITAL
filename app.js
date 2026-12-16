@@ -102,7 +102,8 @@
     "comida china": "https://tb-static.uber.com/prod/image-proc/processed_images/12b8a35ceb23d5555afa6662e51c4142/c67fc65e9b4e16a553eb7574fba090f1.jpeg",
     "pizzas": "https://media-assets.swiggy.com/swiggy/image/upload/f_auto%2Cq_auto%2Cfl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2025/3/12/1b5d8c35-0d4b-4eab-9d59-4e2c65ca9d7d_129933%20%281%29.jpg",
     "comida casera": "https://raw.githubusercontent.com/Ventas-Javier-Maldonado/DO-A-ESTELA-COCINA/main/assets/platillo_07.webp",
-    "repostería": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1200&q=85&fit=crop"
+    "cafeterías": "https://raw.githubusercontent.com/rodrigomaldonadophotographer-arch/ELDULCESUE-O-CAFETERIA/main/assets/categorias/1.jpg",
+    "repostería": "https://raw.githubusercontent.com/rodrigomaldonadophotographer-arch/ELDULCESUE-O-CAFETERIA/main/assets/categorias/5.jpg"
   };
 
   function renderCategories() {
@@ -173,6 +174,7 @@
     if (isSearchResult) {
       return {
         id: row.restaurant_id,
+        slug: row.restaurant_slug || (row.restaurant_name === "El Dulce Sueño" ? "dulce-sueno" : ""),
         name: row.restaurant_name,
         description: row.short_description,
         logo: row.logo_url,
@@ -204,6 +206,7 @@
 
     return {
       id: row.id,
+      slug: row.slug || "",
       name: row.name,
       description: row.short_description,
       logo: row.logo_url,
@@ -239,15 +242,16 @@
       ? restaurant.name.trim().split(/\s+/).slice(0, 2).map(word => word.charAt(0)).join("").toUpperCase()
       : "B";
     const menuLabel = "VER MENÚ";
+    const brandClass = restaurant.slug === "dulce-sueno" ? " restaurant-theme-dulce-sueno" : "";
 
     return `
-      <article class="restaurant-card">
+      <article class="restaurant-card${brandClass}">
         <div class="restaurant-cover">
           ${cover
             ? '<img class="restaurant-cover-image" src="' + escapeHtml(cover) + '" alt="Portada gastronómica de ' + escapeHtml(restaurant.name) + '" loading="lazy">'
             : '<span class="restaurant-cover-fallback"></span>'}
           <div class="restaurant-card-shade"></div>
-          ${restaurant.demo ? '<span class="demo-tag">MUESTRA COMERCIAL</span>' : ""}
+          ${restaurant.demo ? '<span class="demo-tag">MENÚ OFICIAL</span>' : ""}
           <div class="restaurant-logo">
             ${logo
               ? '<img src="' + escapeHtml(logo) + '" alt="Logo oficial de ' + escapeHtml(restaurant.name) + '" loading="lazy">'
@@ -303,6 +307,7 @@
       "name",
       "short_description",
       "logo_url",
+      "slug",
       "is_demo",
       "cover_url",
       "bfd_branches(id,name,address,neighborhood,city,state,latitude,longitude,public_menu_url,is_main,is_active)",
