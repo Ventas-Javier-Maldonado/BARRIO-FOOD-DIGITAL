@@ -488,14 +488,14 @@ a {
 
 .restaurant-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-  gap: 18px;
-  align-items: stretch;
+  grid-template-columns: 1fr;
+  gap: 16px;
 }
 
 .restaurant-card {
+  position: relative;
   min-width: 0;
-  aspect-ratio: 1 / 1;
+  height: 230px;
   overflow: hidden;
   border: 1px solid rgba(255,255,255,.12);
   border-radius: 17px;
@@ -505,7 +505,7 @@ a {
 }
 
 .restaurant-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   box-shadow: 0 18px 34px rgba(12,35,27,.24);
 }
 
@@ -530,37 +530,36 @@ a {
 }
 
 .restaurant-card:hover .restaurant-cover-image {
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
 
 .restaurant-cover-fallback {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 72% 24%, rgba(201,232,107,.22), transparent 28%),
-    linear-gradient(145deg, #214d3c, #0c211b);
+  background: linear-gradient(145deg, #214d3c, #0c211b);
 }
 
 .restaurant-card-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(5,18,14,.12) 8%, rgba(5,18,14,.08) 35%, rgba(5,18,14,.88) 100%);
+  background: linear-gradient(90deg, rgba(5,18,14,.88) 0%, rgba(5,18,14,.66) 42%, rgba(5,18,14,.12) 100%);
 }
 
 .restaurant-logo {
   position: absolute;
-  top: 17px;
-  left: 17px;
-  width: 88px;
-  height: 88px;
+  top: 50%;
+  left: 24px;
+  width: 104px;
+  height: 104px;
   padding: 6px;
   display: grid;
   place-items: center;
   overflow: hidden;
-  border: 1px solid rgba(255,255,255,.72);
-  border-radius: 13px;
-  background: rgba(255,255,255,.96);
-  box-shadow: 0 7px 22px rgba(0,0,0,.25);
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: 0 7px 22px rgba(0,0,0,.3);
+  transform: translateY(-50%);
 }
 
 .restaurant-logo img {
@@ -579,14 +578,16 @@ a {
 
 .restaurant-card-copy {
   position: absolute;
-  right: 18px;
-  bottom: 17px;
-  left: 18px;
+  top: 50%;
+  right: 24px;
+  bottom: auto;
+  left: 154px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 6px;
   color: #ffffff;
+  transform: translateY(-50%);
 }
 
 .restaurant-category {
@@ -610,7 +611,7 @@ a {
 }
 
 .restaurant-description {
-  max-width: 330px;
+  max-width: 430px;
   margin: 0;
   color: rgba(255,255,255,.9);
   font-size: 11px;
@@ -619,7 +620,7 @@ a {
 }
 
 .distance-label {
-  color: rgba(255,255,255,.76);
+  color: rgba(255,255,255,.82);
   font-size: 9px;
 }
 
@@ -1036,32 +1037,31 @@ a {
   }
 
   .restaurant-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 
   .restaurant-card {
+    height: 185px;
     border-radius: 13px;
   }
 
   .restaurant-logo {
-    top: 10px;
-    left: 10px;
-    width: 66px;
-    height: 66px;
+    left: 13px;
+    width: 72px;
+    height: 72px;
     padding: 5px;
     border-radius: 10px;
   }
 
   .restaurant-card-copy {
-    right: 11px;
-    bottom: 11px;
-    left: 11px;
+    right: 13px;
+    left: 99px;
     gap: 4px;
   }
 
   .restaurant-card-copy h3 {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .restaurant-description {
