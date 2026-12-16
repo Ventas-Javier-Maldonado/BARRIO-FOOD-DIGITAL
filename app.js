@@ -23,6 +23,8 @@
   const state = {
     categories: [],
     restaurants: [],
+    allRestaurants: [],
+    selectedCategory: "",
     userLocation: null,
     map: null,
     markers: [],
@@ -99,6 +101,7 @@
     "hamburguesas": "https://www.productionparadise.com/newsletters/1954/photos/89125/web_original/heroburgers175.jpeg",
     "comida china": "https://tb-static.uber.com/prod/image-proc/processed_images/12b8a35ceb23d5555afa6662e51c4142/c67fc65e9b4e16a553eb7574fba090f1.jpeg",
     "pizzas": "https://media-assets.swiggy.com/swiggy/image/upload/f_auto%2Cq_auto%2Cfl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2025/3/12/1b5d8c35-0d4b-4eab-9d59-4e2c65ca9d7d_129933%20%281%29.jpg",
+    "comida casera": "https://raw.githubusercontent.com/Ventas-Javier-Maldonado/DO-A-ESTELA-COCINA/main/assets/platillo_07.webp",
     "repostería": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1200&q=85&fit=crop"
   };
 
@@ -108,26 +111,62 @@
       return;
     }
 
-    elements.categoryList.innerHTML = state.categories.map(category => {
+    const allCount = state.allRestaurants.length;
+    const allActive = state.selectedCategory === "";
+    const allButton = '<button class="category-chip' + (allActive ? ' active' : '') +
+      '" type="button" data-category="">' +
+      '<img class="category-photo" src="' + escapeHtml(categoryPhotos["mariscos"]) +
+      '" alt="" loading="lazy">' +
+      '<span class="category-name">Todos los lugares <span class="category-count">' +
+      allCount + '</span></span></button>';
+
+    elements.categoryList.innerHTML = allButton + state.categories.map(category => {
       const key = String(category.name || "").toLowerCase();
       const photo = categoryPhotos[key] || categoryPhotos["snacks"];
-      return '<button class="category-chip" type="button" data-category="' +
-        escapeHtml(category.name) + '">' +
+      const count = state.allRestaurants.filter(restaurant =>
+        (restaurant.categories || []).some(name =>
+          String(name).toLocaleLowerCase("es-MX") === key
+        )
+      ).length;
+      const active = state.selectedCategory === category.name;
+
+      return '<button class="category-chip' + (active ? ' active' : '') +
+        '" type="button" data-category="' + escapeHtml(category.name) + '">' +
         '<img class="category-photo" src="' + escapeHtml(photo) +
         '" alt="" loading="lazy">' +
-        '<span class="category-name">' + escapeHtml(category.name) + '</span>' +
+        '<span class="category-name">' + escapeHtml(category.name) +
+        ' <span class="category-count">' + count + '</span></span>' +
         '</button>';
     }).join("");
 
     elements.categoryList.querySelectorAll("[data-category]").forEach(button => {
       button.addEventListener("click", () => {
-        elements.search.value = button.dataset.category;
-        elements.categoryList.querySelectorAll(".category-chip").forEach(chip => {
-          chip.classList.toggle("active", chip === button);
-        });
-        searchRestaurants();
+        elements.search.value = "";
+        filterByCategory(button.dataset.category || "");
       });
     });
+  }
+
+  function filterByCategory(categoryName) {
+    state.selectedCategory = categoryName;
+
+    const restaurants = categoryName
+      ? state.allRestaurants.filter(restaurant =>
+          (restaurant.categories || []).some(name =>
+            String(name).toLocaleLowerCase("es-MX") ===
+            categoryName.toLocaleLowerCase("es-MX")
+          )
+        )
+      : state.allRestaurants.slice();
+
+    renderCategories();
+    renderRestaurants(
+      restaurants,
+      categoryName ? "Lugares de " + categoryName : "Restaurantes para descubrir",
+      restaurants.length
+        ? restaurants.length + (restaurants.length === 1 ? " lugar" : " lugares")
+        : "Aún sin lugares"
+    );
   }
 
   function normalizeRestaurant(row, isSearchResult = false) {
@@ -151,6 +190,8 @@
         },
         match: row.matched_item_name,
         category: row.matched_category_name,
+        categories: row.matched_category_name ? [row.matched_category_name] : [],
+        demo: false,
         distance: row.distance_meters
       };
     }
@@ -179,64 +220,13 @@
         menuUrl: branch.public_menu_url
       } : null,
       category: categoryNames.join(" · "),
+      categories: categoryNames,
+      demo: row.is_demo === true,
       match: "",
       distance: null
     };
   }
 
-  function getDemoRestaurants(searchTerm = "") {
-    const demoMode = new URLSearchParams(window.location.search).get("muestra") === "1";
-
-    if (!demoMode) {
-      return [];
-    }
-
-    const samples = [
-      {
-        id: "demo-dona-estela",
-        name: "Doña Estela",
-        description: "Cocina económica con desayunos, comidas caseras, tortas y bebidas.",
-        logo: "https://raw.githubusercontent.com/Ventas-Javier-Maldonado/DO-A-ESTELA-COCINA/main/assets/icon-512.png",
-        cover: "https://raw.githubusercontent.com/Ventas-Javier-Maldonado/DO-A-ESTELA-COCINA/main/assets/PORTADA_OFICIAL_APROBADA.webp",
-        category: "Cocina económica",
-        demo: true,
-        demoMenuLabel: "VER MENÚ",
-        searchTerms: "chilaquiles tortas desayunos comidas bebidas pozole menudo",
-        branch: {
-          name: "Ficha de demostración",
-          menuUrl: "https://ventas-javier-maldonado.github.io/DO-A-ESTELA-COCINA/"
-        }
-      },
-      {
-        id: "demo-dulce-sueno",
-        name: "Dulce Sueño",
-        description: "Ejemplo de repostería: pasteles, tartas y postres para celebrar.",
-        logo: "",
-        cover: "https://www.at-s.com/gourmet/images/n13/124341/t-1-1.jpg",
-        category: "Repostería",
-        demo: true,
-        demoMenuLabel: "VER CATÁLOGO",
-        searchTerms: "pasteles postres tartas galletas repostería cumpleaños",
-        branch: {
-          name: "Ficha de demostración",
-          menuUrl: new URL("muestra-dulce-sueno.html", window.location.href).href
-        }
-      }
-    ];
-
-    const term = String(searchTerm || "").trim().toLocaleLowerCase("es-MX");
-
-    if (!term) {
-      return samples;
-    }
-
-    return samples.filter(item => [
-      item.name,
-      item.description,
-      item.category,
-      item.searchTerms
-    ].join(" ").toLocaleLowerCase("es-MX").includes(term));
-  }
 
   function restaurantCard(restaurant) {
     const branch = restaurant.branch || {};
@@ -248,7 +238,7 @@
     const initials = restaurant.name
       ? restaurant.name.trim().split(/\s+/).slice(0, 2).map(word => word.charAt(0)).join("").toUpperCase()
       : "B";
-    const menuLabel = restaurant.demo ? (restaurant.demoMenuLabel || "VER EJEMPLO") : "VER MENÚ";
+    const menuLabel = "VER MENÚ";
 
     return `
       <article class="restaurant-card">
@@ -286,8 +276,10 @@
       elements.restaurantList.innerHTML = `
         <div class="empty-state">
           <span class="empty-icon">B</span>
-          <h3>No encontramos resultados publicados</h3>
-          <p>Prueba con otro platillo o categoría. El directorio solo muestra negocios con anuncio activo.</p>
+          <h3>${state.selectedCategory ? "Aún no hay lugares en esta categoría" : "No encontramos resultados publicados"}</h3>
+          <p>${state.selectedCategory
+            ? "Estamos incorporando más negocios a esta sección. Por ahora puedes explorar otra categoría."
+            : "Prueba con otro platillo o categoría. Aquí aparecerán los restaurantes publicados y las fichas de muestra."}</p>
         </div>
       `;
     } else {
@@ -311,6 +303,7 @@
       "name",
       "short_description",
       "logo_url",
+      "is_demo",
       "cover_url",
       "bfd_branches(id,name,address,neighborhood,city,state,latitude,longitude,public_menu_url,is_main,is_active)",
       "bfd_restaurant_categories(bfd_categories(name))"
@@ -320,18 +313,17 @@
       "/rest/v1/bfd_restaurants?select=" + encodeURIComponent(select) + "&order=name.asc"
     );
 
-    const restaurants = (data || [])
+    state.allRestaurants = (data || [])
       .map(row => normalizeRestaurant(row))
       .filter(item => item.branch);
-    const demoRestaurants = getDemoRestaurants();
-    const displayedRestaurants = restaurants.concat(demoRestaurants);
-
+    state.selectedCategory = "";
+    renderCategories();
     renderRestaurants(
-      displayedRestaurants,
-      demoRestaurants.length ? "Vista de demostración comercial" : "Restaurantes para descubrir",
-      demoRestaurants.length
-        ? restaurants.length + " restaurantes publicados · " + demoRestaurants.length + " ejemplos"
-        : restaurants.length ? restaurants.length + " restaurantes" : "Directorio en crecimiento"
+      state.allRestaurants,
+      "Restaurantes para descubrir",
+      state.allRestaurants.length
+        ? state.allRestaurants.length + " lugares"
+        : "Directorio en crecimiento"
     );
   }
 
@@ -358,8 +350,21 @@
       });
 
       const restaurants = (response || []).map(row => normalizeRestaurant(row, true));
-      const demoRestaurants = getDemoRestaurants(term);
-      const displayedRestaurants = restaurants.concat(demoRestaurants);
+      const normalizedTerm = term.toLocaleLowerCase("es-MX");
+      const demoMatches = state.allRestaurants.filter(restaurant =>
+        restaurant.demo && [
+          restaurant.name,
+          restaurant.description,
+          restaurant.category
+        ].join(" ").toLocaleLowerCase("es-MX").includes(normalizedTerm)
+      );
+      const foundIds = new Set(restaurants.map(restaurant => restaurant.id));
+      const displayedRestaurants = restaurants.concat(
+        demoMatches.filter(restaurant => !foundIds.has(restaurant.id))
+      );
+
+      state.selectedCategory = "";
+      renderCategories();
       renderRestaurants(
         displayedRestaurants,
         "Resultados para “" + term + "”",
