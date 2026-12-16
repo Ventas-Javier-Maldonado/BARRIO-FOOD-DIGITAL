@@ -98,7 +98,8 @@
     "tortas": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/recipe_pics_v2/medium/achiote_pork_torta_sandwiches.jpg",
     "hamburguesas": "https://www.productionparadise.com/newsletters/1954/photos/89125/web_original/heroburgers175.jpeg",
     "comida china": "https://tb-static.uber.com/prod/image-proc/processed_images/12b8a35ceb23d5555afa6662e51c4142/c67fc65e9b4e16a553eb7574fba090f1.jpeg",
-    "pizzas": "https://media-assets.swiggy.com/swiggy/image/upload/f_auto%2Cq_auto%2Cfl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2025/3/12/1b5d8c35-0d4b-4eab-9d59-4e2c65ca9d7d_129933%20%281%29.jpg"
+    "pizzas": "https://media-assets.swiggy.com/swiggy/image/upload/f_auto%2Cq_auto%2Cfl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2025/3/12/1b5d8c35-0d4b-4eab-9d59-4e2c65ca9d7d_129933%20%281%29.jpg",
+    "repostería": "https://www.at-s.com/gourmet/images/n13/124341/t-1-1.jpg"
   };
 
   function renderCategories() {
@@ -183,6 +184,60 @@
     };
   }
 
+  function getDemoRestaurants(searchTerm = "") {
+    const demoMode = new URLSearchParams(window.location.search).get("muestra") === "1";
+
+    if (!demoMode) {
+      return [];
+    }
+
+    const samples = [
+      {
+        id: "demo-dona-estela",
+        name: "Doña Estela",
+        description: "Cocina económica con desayunos, comidas caseras, tortas y bebidas.",
+        logo: "https://raw.githubusercontent.com/Ventas-Javier-Maldonado/DO-A-ESTELA-COCINA/main/assets/icon-512.png",
+        cover: "https://raw.githubusercontent.com/Ventas-Javier-Maldonado/DO-A-ESTELA-COCINA/main/assets/PORTADA_OFICIAL_APROBADA.webp",
+        category: "Cocina económica",
+        demo: true,
+        demoMenuLabel: "VER MENÚ",
+        searchTerms: "chilaquiles tortas desayunos comidas bebidas pozole menudo",
+        branch: {
+          name: "Ficha de demostración",
+          menuUrl: "https://ventas-javier-maldonado.github.io/DO-A-ESTELA-COCINA/"
+        }
+      },
+      {
+        id: "demo-dulce-sueno",
+        name: "Dulce Sueño",
+        description: "Ejemplo de repostería: pasteles, tartas y postres para celebrar.",
+        logo: "",
+        cover: "https://www.at-s.com/gourmet/images/n13/124341/t-1-1.jpg",
+        category: "Repostería",
+        demo: true,
+        demoMenuLabel: "VER CATÁLOGO",
+        searchTerms: "pasteles postres tartas galletas repostería cumpleaños",
+        branch: {
+          name: "Ficha de demostración",
+          menuUrl: "./muestra-dulce-sueno.html"
+        }
+      }
+    ];
+
+    const term = String(searchTerm || "").trim().toLocaleLowerCase("es-MX");
+
+    if (!term) {
+      return samples;
+    }
+
+    return samples.filter(item => [
+      item.name,
+      item.description,
+      item.category,
+      item.searchTerms
+    ].join(" ").toLocaleLowerCase("es-MX").includes(term));
+  }
+
   function restaurantCard(restaurant) {
     const branch = restaurant.branch || {};
     const cover = safeUrl(restaurant.cover);
@@ -191,8 +246,9 @@
     const description = restaurant.description || restaurant.name;
     const distance = formatDistance(restaurant.distance);
     const initials = restaurant.name
-      ? restaurant.name.trim().slice(0, 1).toUpperCase()
+      ? restaurant.name.trim().split(/\s+/).slice(0, 2).map(word => word.charAt(0)).join("").toUpperCase()
       : "B";
+    const menuLabel = restaurant.demo ? (restaurant.demoMenuLabel || "VER EJEMPLO") : "VER MENÚ";
 
     return `
       <article class="restaurant-card">
@@ -201,6 +257,7 @@
             ? '<img class="restaurant-cover-image" src="' + escapeHtml(cover) + '" alt="Portada gastronómica de ' + escapeHtml(restaurant.name) + '" loading="lazy">'
             : '<span class="restaurant-cover-fallback"></span>'}
           <div class="restaurant-card-shade"></div>
+          ${restaurant.demo ? '<span class="demo-tag">MUESTRA COMERCIAL</span>' : ""}
           <div class="restaurant-logo">
             ${logo
               ? '<img src="' + escapeHtml(logo) + '" alt="Logo oficial de ' + escapeHtml(restaurant.name) + '" loading="lazy">'
@@ -212,7 +269,7 @@
             <p class="restaurant-description">${escapeHtml(description)}</p>
             ${distance ? '<span class="distance-label">' + escapeHtml(distance) + " de ti</span>" : ""}
             ${menuUrl
-              ? '<a class="menu-link" href="' + escapeHtml(menuUrl) + '" target="_blank" rel="noopener noreferrer">VER MENÚ</a>'
+              ? '<a class="menu-link" href="' + escapeHtml(menuUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(menuLabel) + '</a>'
               : '<span class="distance-label">Menú no disponible</span>'}
           </div>
         </div>
@@ -266,11 +323,15 @@
     const restaurants = (data || [])
       .map(row => normalizeRestaurant(row))
       .filter(item => item.branch);
+    const demoRestaurants = getDemoRestaurants();
+    const displayedRestaurants = restaurants.concat(demoRestaurants);
 
     renderRestaurants(
-      restaurants,
-      "Restaurantes para descubrir",
-      restaurants.length ? restaurants.length + " restaurantes" : "Directorio en crecimiento"
+      displayedRestaurants,
+      demoRestaurants.length ? "Vista de demostración comercial" : "Restaurantes para descubrir",
+      demoRestaurants.length
+        ? restaurants.length + " restaurantes publicados · " + demoRestaurants.length + " ejemplos"
+        : restaurants.length ? restaurants.length + " restaurantes" : "Directorio en crecimiento"
     );
   }
 
@@ -297,10 +358,12 @@
       });
 
       const restaurants = (response || []).map(row => normalizeRestaurant(row, true));
+      const demoRestaurants = getDemoRestaurants(term);
+      const displayedRestaurants = restaurants.concat(demoRestaurants);
       renderRestaurants(
-        restaurants,
+        displayedRestaurants,
         "Resultados para “" + term + "”",
-        restaurants.length + (restaurants.length === 1 ? " resultado" : " resultados")
+        displayedRestaurants.length + (displayedRestaurants.length === 1 ? " resultado" : " resultados")
       );
     } catch (error) {
       showToast("No pudimos completar la búsqueda. " + error.message);
