@@ -371,10 +371,28 @@
 
   const regionalSearchAliases = {
     "Tepic": "Tepic Nayarit",
-    "Puerto Vallarta": "Puerto Vallarta Vallarta Jalisco bahia de banderas region bahia",
+    "Puerto Vallarta": "Puerto Vallarta Vallarta Jalisco Mismaloya",
     "Riviera Nayarit": "Riviera Nayarit Compostela Las Varas La Peñita de Jaltemba Rincon de Guayabitos Guayabitos Chacala Los Ayala Monteon Lo de Marcos San Pancho San Francisco Sayulita Punta de Mita Punta Mita Higuera Blanca La Cruz de Huanacaxtle Cruz de Huanacaxtle Bucerias Mezcales Mezacales Jarretaderas Nuevo Nayarit Bahia de Banderas",
     "Bahía de Banderas": "Bahia de Banderas Bucerias Mezcales Jarretaderas San Vicente San Jose del Valle San Juan de Abajo San Juan San Juen San Ignacio Valle de Banderas El Porvenir El Colomo Mezcalitos La Cruz de Huanacaxtle Punta de Mita Sayulita San Pancho Lo de Marcos"
   };
+
+  const bahiaBanderasCities = [
+    "bahia de banderas", "bucerias", "mezcales", "jarretaderas",
+    "san vicente", "san jose del valle", "san juan de abajo",
+    "san juan", "san ignacio", "valle de banderas", "el porvenir",
+    "el colomo", "mezcalitos", "la cruz de huanacaxtle",
+    "punta de mita", "sayulita", "san pancho", "san francisco",
+    "lo de marcos", "nuevo nayarit"
+  ];
+
+  const rivieraNayaritCities = [
+    "compostela", "las varas", "la penita", "la penita de jaltemba",
+    "rincon de guayabitos", "guayabitos", "chacala", "los ayala",
+    "monteon", "lo de marcos", "san pancho", "san francisco",
+    "sayulita", "punta de mita", "higuera blanca",
+    "la cruz de huanacaxtle", "bucerias", "mezcales",
+    "jarretaderas", "nuevo nayarit", "san ignacio"
+  ];
 
   function matchesRestaurantSearch(restaurant, term) {
     const branch = restaurant.branch || {};
@@ -412,9 +430,13 @@
       const city = normalizeSearchText(branch.city);
       const state = normalizeSearchText(branch.state);
       const normalizedRegion = normalizeSearchText(region);
-      if (city === normalizedRegion ||
-          (normalizedRegion === "bahia de banderas" && state === "nayarit" && city !== "tepic") ||
-          (normalizedRegion === "riviera nayarit" && state === "nayarit" && city !== "tepic")) {
+      const isBahiaBusiness = state === "nayarit" && bahiaBanderasCities.includes(city);
+      const isRivieraBusiness = state === "nayarit" && rivieraNayaritCities.includes(city);
+      if (
+        city === normalizedRegion ||
+        (normalizedRegion === "bahia de banderas" && isBahiaBusiness) ||
+        (normalizedRegion === "riviera nayarit" && isRivieraBusiness)
+      ) {
         aliases.push(words);
       }
     });
