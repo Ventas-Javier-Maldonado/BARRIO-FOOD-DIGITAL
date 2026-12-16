@@ -99,7 +99,7 @@
     "hamburguesas": "https://www.productionparadise.com/newsletters/1954/photos/89125/web_original/heroburgers175.jpeg",
     "comida china": "https://tb-static.uber.com/prod/image-proc/processed_images/12b8a35ceb23d5555afa6662e51c4142/c67fc65e9b4e16a553eb7574fba090f1.jpeg",
     "pizzas": "https://media-assets.swiggy.com/swiggy/image/upload/f_auto%2Cq_auto%2Cfl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2025/3/12/1b5d8c35-0d4b-4eab-9d59-4e2c65ca9d7d_129933%20%281%29.jpg",
-    "repostería": "https://www.at-s.com/gourmet/images/n13/124341/t-1-1.jpg"
+    "repostería": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1200&q=85&fit=crop"
   };
 
   function renderCategories() {
@@ -219,7 +219,7 @@
         searchTerms: "pasteles postres tartas galletas repostería cumpleaños",
         branch: {
           name: "Ficha de demostración",
-          menuUrl: "./muestra-dulce-sueno.html"
+          menuUrl: new URL("muestra-dulce-sueno.html", window.location.href).href
         }
       }
     ];
