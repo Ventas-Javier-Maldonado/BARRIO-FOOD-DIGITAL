@@ -185,7 +185,8 @@
 
   function restaurantCard(restaurant) {
     const branch = restaurant.branch || {};
-    const photo = safeUrl(restaurant.cover) || safeUrl(restaurant.logo);
+    const cover = safeUrl(restaurant.cover);
+    const logo = safeUrl(restaurant.logo);
     const menuUrl = safeUrl(branch.menuUrl);
     const address = [
       branch.address,
@@ -200,10 +201,15 @@
 
     return `
       <article class="restaurant-card">
-        <div class="restaurant-photo">
-          ${photo
-            ? '<img src="' + escapeHtml(photo) + '" alt="Imagen de ' + escapeHtml(restaurant.name) + '" loading="lazy">'
-            : escapeHtml(initials)}
+        <div class="restaurant-cover">
+          ${cover
+            ? '<img class="restaurant-cover-image" src="' + escapeHtml(cover) + '" alt="Portada gastronómica de ' + escapeHtml(restaurant.name) + '" loading="lazy">'
+            : '<span class="restaurant-cover-fallback"></span>'}
+          <div class="restaurant-logo">
+            ${logo
+              ? '<img src="' + escapeHtml(logo) + '" alt="Logo oficial de ' + escapeHtml(restaurant.name) + '" loading="lazy">'
+              : '<span>' + escapeHtml(initials) + '</span>'}
+          </div>
         </div>
         <div class="restaurant-info">
           <p class="restaurant-category">${escapeHtml(restaurant.category || "Restaurante")}</p>
