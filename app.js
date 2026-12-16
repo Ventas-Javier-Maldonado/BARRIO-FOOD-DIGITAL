@@ -188,12 +188,7 @@
     const cover = safeUrl(restaurant.cover);
     const logo = safeUrl(restaurant.logo);
     const menuUrl = safeUrl(branch.menuUrl);
-    const address = [
-      branch.address,
-      branch.neighborhood,
-      branch.city,
-      branch.state
-    ].filter(Boolean).join(", ");
+    const description = restaurant.description || restaurant.name;
     const distance = formatDistance(restaurant.distance);
     const initials = restaurant.name
       ? restaurant.name.trim().slice(0, 1).toUpperCase()
@@ -205,30 +200,21 @@
           ${cover
             ? '<img class="restaurant-cover-image" src="' + escapeHtml(cover) + '" alt="Portada gastronómica de ' + escapeHtml(restaurant.name) + '" loading="lazy">'
             : '<span class="restaurant-cover-fallback"></span>'}
+          <div class="restaurant-card-shade"></div>
           <div class="restaurant-logo">
             ${logo
               ? '<img src="' + escapeHtml(logo) + '" alt="Logo oficial de ' + escapeHtml(restaurant.name) + '" loading="lazy">'
               : '<span>' + escapeHtml(initials) + '</span>'}
           </div>
-        </div>
-        <div class="restaurant-info">
-          <p class="restaurant-category">${escapeHtml(restaurant.category || "Restaurante")}</p>
-          <h3>${escapeHtml(restaurant.name)}</h3>
-          ${restaurant.description
-            ? '<p class="restaurant-description">' + escapeHtml(restaurant.description) + "</p>"
-            : ""}
-          ${address
-            ? '<p class="restaurant-address">' + escapeHtml(address) + "</p>"
-            : ""}
-          ${restaurant.match
-            ? '<p class="match-line">Platillo encontrado: ' + escapeHtml(restaurant.match) + "</p>"
-            : ""}
-        </div>
-        <div class="restaurant-actions">
-          ${distance ? '<span class="distance-label">' + escapeHtml(distance) + " de ti</span>" : ""}
-          ${menuUrl
-            ? '<a class="menu-link" href="' + escapeHtml(menuUrl) + '" target="_blank" rel="noopener noreferrer">VER MENÚ</a>'
-            : '<span class="distance-label">Menú no disponible</span>'}
+          <div class="restaurant-card-copy">
+            <p class="restaurant-category">${escapeHtml(restaurant.category || "Restaurante")}</p>
+            <h3>${escapeHtml(restaurant.name)}</h3>
+            <p class="restaurant-description">${escapeHtml(description)}</p>
+            ${distance ? '<span class="distance-label">' + escapeHtml(distance) + " de ti</span>" : ""}
+            ${menuUrl
+              ? '<a class="menu-link" href="' + escapeHtml(menuUrl) + '" target="_blank" rel="noopener noreferrer">VER MENÚ</a>'
+              : '<span class="distance-label">Menú no disponible</span>'}
+          </div>
         </div>
       </article>
     `;
