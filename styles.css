@@ -413,6 +413,27 @@ a {
   line-height: 1.2;
 }
 
+.category-count {
+  min-width: 18px;
+  height: 18px;
+  margin-left: 5px;
+  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 99px;
+  background: var(--lime-soft);
+  color: var(--green-900);
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.category-chip.active .category-count {
+  background: var(--lime);
+  color: var(--green-950);
+}
+
 .category-loading {
   color: var(--muted);
   font-size: 12px;
