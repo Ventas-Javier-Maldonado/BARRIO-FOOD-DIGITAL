@@ -1,0 +1,458 @@
+(() => {
+  "use strict";
+
+  const config = window.BARRIO_FOOD_CONFIG || {};
+  const apiUrl = String(config.supabaseUrl || "").replace(/\/$/, "");
+  const apiKey = config.supabasePublishableKey || "";
+
+  const elements = {
+    search: document.getElementById("dishSearch"),
+    searchButton: document.getElementById("searchButton"),
+    categoryList: document.getElementById("categoryList"),
+    restaurantList: document.getElementById("restaurantList"),
+    resultsTitle: document.getElementById("resultsTitle"),
+    resultsCount: document.getElementById("resultsCount"),
+    locationButton: document.getElementById("locationButton"),
+    locationStatus: document.getElementById("locationStatus"),
+    mapCaption: document.getElementById("mapCaption"),
+    toast: document.getElementById("toast"),
+    menuToggle: document.getElementById("menuToggle"),
+    mobileNav: document.getElementById("mobileNav")
+  };
+
+  const state = {
+    categories: [],
+    restaurants: [],
+    userLocation: null,
+    map: null,
+    markers: [],
+    toastTimeout: null
+  };
+
+  function showToast(message) {
+    elements.toast.textContent = message;
+    elements.toast.classList.add("visible");
+    window.clearTimeout(state.toastTimeout);
+    state.toastTimeout = window.setTimeout(() => {
+      elements.toast.classList.remove("visible");
+    }, 3400);
+  }
+
+  async function apiRequest(path, options = {}) {
+    if (!apiUrl || !apiKey) {
+      throw new Error("La conexión pública todavía no está configurada.");
+    }
+
+    const response = await fetch(apiUrl + path, {
+      ...options,
+      headers: {
+        apikey: apiKey,
+        Authorization: "Bearer " + apiKey,
+        "Content-Type": "application/json",
+        ...(options.headers || {})
+      }
+    });
+
+    if (!response.ok) {
+      const detail = await response.text();
+      throw new Error("Error de conexión (" + response.status + "): " + detail.slice(0, 180));
+    }
+
+    return response.status === 204 ? null : response.json();
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[character]);
+  }
+
+  function safeUrl(value) {
+    try {
+      const url = new URL(value);
+      return ["https:", "http:"].includes(url.protocol) ? url.href : "";
+    } catch {
+      return "";
+    }
+  }
+
+  function formatDistance(meters) {
+    if (meters === null || meters === undefined || !Number.isFinite(Number(meters))) {
+      return "";
+    }
+
+    const distance = Number(meters);
+    return distance < 1000
+      ? Math.round(distance) + " m"
+      : (distance / 1000).toFixed(1) + " km";
+  }
+
+  function renderCategories() {
+    if (!state.categories.length) {
+      elements.categoryList.innerHTML = "";
+      return;
+    }
+
+    elements.categoryList.innerHTML = state.categories.map(category => (
+      '<button class="category-chip" type="button" data-category="' +
+      escapeHtml(category.name) + '">' +
+      escapeHtml(category.name) +
+      "</button>"
+    )).join("");
+
+    elements.categoryList.querySelectorAll("[data-category]").forEach(button => {
+      button.addEventListener("click", () => {
+        elements.search.value = button.dataset.category;
+        elements.categoryList.querySelectorAll(".category-chip").forEach(chip => {
+          chip.classList.toggle("active", chip === button);
+        });
+        searchRestaurants();
+      });
+    });
+  }
+
+  function normalizeRestaurant(row, isSearchResult = false) {
+    if (isSearchResult) {
+      return {
+        id: row.restaurant_id,
+        name: row.restaurant_name,
+        description: row.short_description,
+        logo: row.logo_url,
+        cover: row.cover_url,
+        branch: {
+          id: row.branch_id,
+          name: row.branch_name,
+          address: row.address,
+          neighborhood: row.neighborhood,
+          city: row.city,
+          state: row.state,
+          latitude: row.branch_latitude,
+          longitude: row.branch_longitude,
+          menuUrl: row.public_menu_url
+        },
+        match: row.matched_item_name,
+        category: row.matched_category_name,
+        distance: row.distance_meters
+      };
+    }
+
+    const branches = (row.bfd_branches || []).filter(branch => branch.is_active);
+    const branch = branches.find(item => item.is_main) || branches[0] || null;
+    const categoryNames = (row.bfd_restaurant_categories || [])
+      .map(item => item.bfd_categories?.name)
+      .filter(Boolean);
+
+    return {
+      id: row.id,
+      name: row.name,
+      description: row.short_description,
+      logo: row.logo_url,
+      cover: row.cover_url,
+      branch: branch ? {
+        id: branch.id,
+        name: branch.name,
+        address: branch.address,
+        neighborhood: branch.neighborhood,
+        city: branch.city,
+        state: branch.state,
+        latitude: branch.latitude,
+        longitude: branch.longitude,
+        menuUrl: branch.public_menu_url
+      } : null,
+      category: categoryNames.join(" · "),
+      match: "",
+      distance: null
+    };
+  }
+
+  function restaurantCard(restaurant) {
+    const branch = restaurant.branch || {};
+    const photo = safeUrl(restaurant.cover) || safeUrl(restaurant.logo);
+    const menuUrl = safeUrl(branch.menuUrl);
+    const address = [
+      branch.address,
+      branch.neighborhood,
+      branch.city,
+      branch.state
+    ].filter(Boolean).join(", ");
+    const distance = formatDistance(restaurant.distance);
+    const initials = restaurant.name
+      ? restaurant.name.trim().slice(0, 1).toUpperCase()
+      : "B";
+
+    return `
+      <article class="restaurant-card">
+        <div class="restaurant-photo">
+          ${photo
+            ? '<img src="' + escapeHtml(photo) + '" alt="Imagen de ' + escapeHtml(restaurant.name) + '" loading="lazy">'
+            : escapeHtml(initials)}
+        </div>
+        <div class="restaurant-info">
+          <p class="restaurant-category">${escapeHtml(restaurant.category || "Restaurante")}</p>
+          <h3>${escapeHtml(restaurant.name)}</h3>
+          ${restaurant.description
+            ? '<p class="restaurant-description">' + escapeHtml(restaurant.description) + "</p>"
+            : ""}
+          ${address
+            ? '<p class="restaurant-address">' + escapeHtml(address) + "</p>"
+            : ""}
+          ${restaurant.match
+            ? '<p class="match-line">Platillo encontrado: ' + escapeHtml(restaurant.match) + "</p>"
+            : ""}
+        </div>
+        <div class="restaurant-actions">
+          ${distance ? '<span class="distance-label">' + escapeHtml(distance) + " de ti</span>" : ""}
+          ${menuUrl
+            ? '<a class="menu-link" href="' + escapeHtml(menuUrl) + '" target="_blank" rel="noopener noreferrer">VER MENÚ</a>'
+            : '<span class="distance-label">Menú no disponible</span>'}
+        </div>
+      </article>
+    `;
+  }
+
+  function renderRestaurants(restaurants, title, countText) {
+    state.restaurants = restaurants;
+    elements.resultsTitle.textContent = title;
+    elements.resultsCount.textContent = countText;
+
+    if (!restaurants.length) {
+      elements.restaurantList.innerHTML = `
+        <div class="empty-state">
+          <span class="empty-icon">B</span>
+          <h3>No encontramos resultados publicados</h3>
+          <p>Prueba con otro platillo o categoría. El directorio solo muestra negocios con anuncio activo.</p>
+        </div>
+      `;
+    } else {
+      elements.restaurantList.innerHTML = restaurants.map(restaurantCard).join("");
+    }
+
+    updateMap(restaurants);
+  }
+
+  async function loadCategories() {
+    const data = await apiRequest(
+      "/rest/v1/bfd_categories?select=id,name,slug,icon_key&is_active=eq.true&order=sort_order.asc"
+    );
+    state.categories = data || [];
+    renderCategories();
+  }
+
+  async function loadPublishedRestaurants() {
+    const select = [
+      "id",
+      "name",
+      "short_description",
+      "logo_url",
+      "cover_url",
+      "bfd_branches(id,name,address,neighborhood,city,state,latitude,longitude,public_menu_url,is_main,is_active)",
+      "bfd_restaurant_categories(bfd_categories(name))"
+    ].join(",");
+
+    const data = await apiRequest(
+      "/rest/v1/bfd_restaurants?select=" + encodeURIComponent(select) + "&order=name.asc"
+    );
+
+    const restaurants = (data || [])
+      .map(row => normalizeRestaurant(row))
+      .filter(item => item.branch);
+
+    renderRestaurants(
+      restaurants,
+      "Restaurantes para descubrir",
+      restaurants.length ? restaurants.length + " restaurantes" : "Directorio en crecimiento"
+    );
+  }
+
+  async function searchRestaurants() {
+    const term = elements.search.value.trim();
+
+    if (!term) {
+      await loadPublishedRestaurants();
+      return;
+    }
+
+    elements.searchButton.disabled = true;
+    elements.searchButton.textContent = "BUSCANDO";
+
+    try {
+      const response = await apiRequest("/rest/v1/rpc/bfd_search_menu_items", {
+        method: "POST",
+        body: JSON.stringify({
+          p_query: term,
+          p_lat: state.userLocation?.latitude ?? null,
+          p_lng: state.userLocation?.longitude ?? null,
+          p_limit: 50
+        })
+      });
+
+      const restaurants = (response || []).map(row => normalizeRestaurant(row, true));
+      renderRestaurants(
+        restaurants,
+        "Resultados para “" + term + "”",
+        restaurants.length + (restaurants.length === 1 ? " resultado" : " resultados")
+      );
+    } catch (error) {
+      showToast("No pudimos completar la búsqueda. " + error.message);
+    } finally {
+      elements.searchButton.disabled = false;
+      elements.searchButton.textContent = "BUSCAR";
+    }
+  }
+
+  function updateMap(restaurants) {
+    if (!window.L) {
+      elements.mapCaption.textContent = "El mapa no pudo cargarse. Revisa tu conexión a internet.";
+      return;
+    }
+
+    if (!state.map) {
+      state.map = L.map("restaurantMap", {
+        scrollWheelZoom: false
+      }).setView([20.6534, -105.2253], 13);
+
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap"
+      }).addTo(state.map);
+    }
+
+    state.markers.forEach(marker => marker.remove());
+    state.markers = [];
+
+    const bounds = [];
+
+    restaurants.forEach(restaurant => {
+      const branch = restaurant.branch || {};
+      const latitude = Number(branch.latitude);
+      const longitude = Number(branch.longitude);
+
+      if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+        return;
+      }
+
+      const marker = L.marker([latitude, longitude]).addTo(state.map);
+      const menuUrl = safeUrl(branch.menuUrl);
+      const link = menuUrl
+        ? '<br><a href="' + escapeHtml(menuUrl) + '" target="_blank" rel="noopener noreferrer">Ver menú</a>'
+        : "";
+
+      marker.bindPopup(
+        "<strong>" + escapeHtml(restaurant.name) + "</strong><br>" +
+        escapeHtml([branch.address, branch.neighborhood, branch.city].filter(Boolean).join(", ")) +
+        link
+      );
+
+      state.markers.push(marker);
+      bounds.push([latitude, longitude]);
+    });
+
+    if (bounds.length > 0) {
+      state.map.fitBounds(bounds, {
+        padding: [35, 35],
+        maxZoom: 15
+      });
+      elements.mapCaption.textContent = "Mostrando " + bounds.length +
+        (bounds.length === 1 ? " ubicación publicada." : " ubicaciones publicadas.");
+    } else {
+      state.map.setView([20.6534, -105.2253], 13);
+      elements.mapCaption.textContent = "Aún no hay restaurantes publicados para mostrar en el mapa.";
+    }
+
+    window.setTimeout(() => state.map.invalidateSize(), 100);
+  }
+
+  function requestLocation() {
+    if (!navigator.geolocation) {
+      showToast("Este navegador no permite compartir la ubicación.");
+      return;
+    }
+
+    elements.locationButton.disabled = true;
+    elements.locationButton.textContent = "Obteniendo ubicación…";
+
+    navigator.geolocation.getCurrentPosition(
+      position => {
+        state.userLocation = {
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude
+        };
+        elements.locationStatus.textContent = "Ubicación activada. Ordenaremos los resultados por cercanía.";
+        elements.locationButton.textContent = "Ubicación activada";
+        elements.locationButton.disabled = false;
+
+        if (elements.search.value.trim()) {
+          searchRestaurants();
+        } else {
+          showToast("Ubicación activada. Busca un platillo para ver los lugares más cercanos.");
+        }
+      },
+      () => {
+        elements.locationButton.textContent = "Usar mi ubicación";
+        elements.locationButton.disabled = false;
+        showToast("No se obtuvo permiso de ubicación. Puedes buscar normalmente.");
+      },
+      {
+        enableHighAccuracy: false,
+        timeout: 10000,
+        maximumAge: 300000
+      }
+    );
+  }
+
+  function bindEvents() {
+    elements.searchButton.addEventListener("click", searchRestaurants);
+    elements.search.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        searchRestaurants();
+      }
+    });
+
+    elements.locationButton.addEventListener("click", requestLocation);
+
+    elements.menuToggle.addEventListener("click", () => {
+      const isOpen = elements.menuToggle.getAttribute("aria-expanded") === "true";
+      elements.menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      elements.mobileNav.hidden = isOpen;
+    });
+
+    elements.mobileNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        elements.mobileNav.hidden = true;
+        elements.menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  async function init() {
+    bindEvents();
+
+    if (!apiUrl || !apiKey) {
+      showToast("Falta configurar la conexión pública de Barrio Food.");
+      return;
+    }
+
+    try {
+      await Promise.all([
+        loadCategories(),
+        loadPublishedRestaurants()
+      ]);
+    } catch (error) {
+      elements.restaurantList.innerHTML = `
+        <div class="empty-state">
+          <span class="empty-icon">!</span>
+          <h3>No pudimos conectar con el directorio</h3>
+          <p>La página está preparada, pero la API pública necesita estar habilitada y disponible.</p>
+        </div>
+      `;
+      elements.resultsCount.textContent = "Conexión pendiente";
+      showToast(error.message);
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();
