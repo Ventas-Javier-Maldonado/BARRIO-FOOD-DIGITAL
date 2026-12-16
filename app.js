@@ -332,6 +332,33 @@
     );
   }
 
+  function normalizeSearchText(value) {
+    return String(value || "")
+      .toLocaleLowerCase("es-MX")
+      .normalize("NFD")
+      .replace(/[\\u0300-\\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim()
+      .replace(/\\s+/g, " ");
+  }
+
+  function matchesRestaurantSearch(restaurant, term) {
+    const branch = restaurant.branch || {};
+    const searchableText = normalizeSearchText([
+      restaurant.name,
+      restaurant.description,
+      restaurant.category,
+      ...(restaurant.categories || []),
+      branch.name,
+      branch.address,
+      branch.neighborhood,
+      branch.city,
+      branch.state
+    ].join(" "));
+    const words = normalizeSearchText(term).split(" ").filter(Boolean);
+    return words.length > 0 && words.every(word => searchableText.includes(word));
+  }
+
   async function searchRestaurants() {
     const term = elements.search.value.trim();
 
@@ -344,29 +371,35 @@
     elements.searchButton.textContent = "BUSCANDO";
 
     try {
-      const response = await apiRequest("/rest/v1/rpc/bfd_search_menu_items", {
-        method: "POST",
-        body: JSON.stringify({
-          p_query: term,
-          p_lat: state.userLocation?.latitude ?? null,
-          p_lng: state.userLocation?.longitude ?? null,
-          p_limit: 50
-        })
-      });
+      const businessMatches = state.allRestaurants.filter(restaurant =>
+        matchesRestaurantSearch(restaurant, term)
+      );
 
-      const restaurants = (response || []).map(row => normalizeRestaurant(row, true));
-      const normalizedTerm = term.toLocaleLowerCase("es-MX");
-      const demoMatches = state.allRestaurants.filter(restaurant =>
-        restaurant.demo && [
-          restaurant.name,
-          restaurant.description,
-          restaurant.category
-        ].join(" ").toLocaleLowerCase("es-MX").includes(normalizedTerm)
-      );
-      const foundIds = new Set(restaurants.map(restaurant => restaurant.id));
-      const displayedRestaurants = restaurants.concat(
-        demoMatches.filter(restaurant => !foundIds.has(restaurant.id))
-      );
+      let menuMatches = [];
+      try {
+        const response = await apiRequest("/rest/v1/rpc/bfd_search_menu_items", {
+          method: "POST",
+          body: JSON.stringify({
+            p_query: term,
+            p_lat: state.userLocation?.latitude ?? null,
+            p_lng: state.userLocation?.longitude ?? null,
+            p_limit: 50
+          })
+        });
+        menuMatches = (response || []).map(row => normalizeRestaurant(row, true));
+      } catch (menuSearchError) {
+        console.warn("La búsqueda por platillos no respondió; se muestran coincidencias de negocios.", menuSearchError);
+      }
+
+      const displayedRestaurants = [];
+      const foundIds = new Set();
+
+      [...businessMatches, ...menuMatches].forEach(restaurant => {
+        if (restaurant.id && !foundIds.has(restaurant.id)) {
+          foundIds.add(restaurant.id);
+          displayedRestaurants.push(restaurant);
+        }
+      });
 
       state.selectedCategory = "";
       renderCategories();
