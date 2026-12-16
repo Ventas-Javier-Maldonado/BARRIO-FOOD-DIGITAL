@@ -343,22 +343,31 @@
   }
 
   const searchAliases = {
-    "mariscos": "marisco mariscos pescados pescado camaron camarones cocteles coctel ceviche ceviches aguachile aguachiles tostadas seafood",
-    "hamburguesas": "hamburguesa hamburguesas burger burgers hamburgueseria comida rapida fast food",
-    "cafeterias": "cafeteria cafeterias cafe cafes coffee frappes frappe malteadas malteada bebidas postres",
-    "reposteria": "reposteria pastel pasteles pastelillos postre postres panaderia pan dulce",
-    "comida casera": "comida casera desayunos desayuno chilaquiles chilaquil tortas torta guisados guisado comida corrida",
-    "tacos": "taco tacos taqueria",
-    "pizzas": "pizza pizzas pizzeria",
-    "tortas": "torta tortas lonche lonches sandwich sandwiches"
+    "mariscos": "marisco mariscos seafood pescado pescados camaron camarones langostino langostinos pulpo pulpos calamar calamares ostion ostiones almeja almejas callo callos jaiba jaibas cangrejo cangrejos ceviche ceviches aguachile aguachiles coctel cocteles coctel de camaron tostada tostadas pescado zarandeado zarandeada filete mojarra atun salmon",
+    "hamburguesas": "hamburguesa hamburguesas burger burgers hamburgueseria comida rapida fast food papas papas fritas hot dog hotdogs",
+    "cafeterias": "cafeteria cafeterias cafe cafes coffee frappes frappe malteadas malteada bebidas chocolate capuchino cappuccino latte te tisana",
+    "reposteria": "reposteria pastel pasteles pastelillo pastelillos postre postres panaderia pan dulce galletas galleta pays pay cheesecake tartas tarta cupcakes gelatina gelatinas",
+    "comida casera": "comida casera desayunos desayuno chilaquiles chilaquil tortas torta guisados guisado comida corrida sopas sopa caldo caldos pozole menudo enchiladas",
+    "tacos": "taco tacos taqueria pastor suadero barbacoa birria carnitas tripa lengua cabeza",
+    "pizzas": "pizza pizzas pizzeria pepperoni queso",
+    "tortas": "torta tortas lonche lonches sandwich sandwiches",
+    "carnes": "carne carnes carne asada asada asado parrilla parrillada arrachera ribeye costilla costillas bistec cecina chorizo longaniza tripa tripitas suadero pastor birria barbacoa carnitas",
+    "snacks": "snack snacks antojitos elotes esquites papas nachos boneless alitas wings dedos queso"
   };
 
   const businessAliases = {
-    "la rusti k food": "rustik rusti k hamburguesa hamburguesas burger burgers comida rapida",
-    "mar y chelas": "mariscos ceviche ceviches aguachile aguachiles camaron pescado",
-    "el dulce sueno": "dulce sueno cafeteria cafe coffee postres reposteria pasteles frappes malteadas",
-    "pasteleria artesanal": "pasteleria pasteles pastel postres reposteria",
-    "dona estela": "desayunos chilaquiles comida casera tortas guisados"
+    "la rusti k food": "rustik rusti k hamburguesa hamburguesas burger burgers carne asada chorizo tripa parrilla comida rapida",
+    "mar y chelas": "mariscos ceviche ceviches aguachile aguachiles camaron camarones pulpo pescado zarandeado cocteles tostadas",
+    "el dulce sueno": "dulce sueno cafeteria cafe coffee postres reposteria pasteles frappes malteadas bebidas",
+    "pasteleria artesanal": "pasteleria pasteles pastel postres reposteria pan dulce galletas",
+    "dona estela": "desayunos chilaquiles comida casera tortas guisados sopas pozole menudo"
+  };
+
+  const regionalSearchAliases = {
+    "Tepic": "Tepic Nayarit",
+    "Puerto Vallarta": "Puerto Vallarta Vallarta Jalisco bahia de banderas region bahia",
+    "Riviera Nayarit": "Riviera Nayarit Compostela Las Varas La Peñita de Jaltemba Rincon de Guayabitos Guayabitos Chacala Los Ayala Monteon Lo de Marcos San Pancho San Francisco Sayulita Punta de Mita Punta Mita Higuera Blanca La Cruz de Huanacaxtle Cruz de Huanacaxtle Bucerias Mezcales Jarretaderas Nuevo Nayarit Bahia de Banderas",
+    "Bahía de Banderas": "Bahia de Banderas Bucerias Mezcales Jarretaderas San Vicente San Jose del Valle San Juan de Abajo San Juan San Ignacio Valle de Banderas El Porvenir El Colomo Mezcalitos La Cruz de Huanacaxtle Punta de Mita Sayulita San Pancho Lo de Marcos"
   };
 
   function matchesRestaurantSearch(restaurant, term) {
@@ -386,6 +395,17 @@
     Object.entries(businessAliases).forEach(([business, words]) => {
       if (normalizedName.includes(business) ||
           business.includes(normalizedName)) {
+        aliases.push(words);
+      }
+    });
+
+    Object.entries(regionalSearchAliases).forEach(([region, words]) => {
+      const city = normalizeSearchText(branch.city);
+      const state = normalizeSearchText(branch.state);
+      const normalizedRegion = normalizeSearchText(region);
+      if (city === normalizedRegion ||
+          (normalizedRegion === "bahia de banderas" && state === "nayarit") ||
+          (normalizedRegion === "riviera nayarit" && state === "nayarit" && city !== "tepic")) {
         aliases.push(words);
       }
     });
