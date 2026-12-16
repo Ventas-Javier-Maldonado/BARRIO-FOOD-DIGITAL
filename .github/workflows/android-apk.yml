@@ -1,0 +1,64 @@
+name: Crear APK Android - Barrio Food Digital
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "index.html"
+      - "styles.css"
+      - "app.js"
+      - "config.js"
+      - ".github/workflows/android-apk.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Compilar APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Preparar proyecto web para Android
+        run: |
+          mkdir -p www
+          cp index.html styles.css app.js config.js www/
+          npm init -y
+          npm install @capacitor/core@^8 @capacitor/android@^8
+          npm install --save-dev @capacitor/cli@^8
+          npx cap init "Barrio Food Digital" mx.barriodigital.food --web-dir www
+          npx cap add android
+          npx cap sync android
+
+      - name: Compilar APK de prueba
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Publicar APK como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: Barrio-Food-Digital-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
