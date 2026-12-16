@@ -342,9 +342,28 @@
       .replace(/\s+/g, " ");
   }
 
+  const searchAliases = {
+    "mariscos": "marisco mariscos pescados pescado camaron camarones cocteles coctel ceviche ceviches aguachile aguachiles tostadas seafood",
+    "hamburguesas": "hamburguesa hamburguesas burger burgers hamburgueseria comida rapida fast food",
+    "cafeterias": "cafeteria cafeterias cafe cafes coffee frappes frappe malteadas malteada bebidas postres",
+    "reposteria": "reposteria pastel pasteles pastelillos postre postres panaderia pan dulce",
+    "comida casera": "comida casera desayunos desayuno chilaquiles chilaquil tortas torta guisados guisado comida corrida",
+    "tacos": "taco tacos taqueria",
+    "pizzas": "pizza pizzas pizzeria",
+    "tortas": "torta tortas lonche lonches sandwich sandwiches"
+  };
+
+  const businessAliases = {
+    "la rusti k food": "rustik rusti k hamburguesa hamburguesas burger burgers comida rapida",
+    "mar y chelas": "mariscos ceviche ceviches aguachile aguachiles camaron pescado",
+    "el dulce sueno": "dulce sueno cafeteria cafe coffee postres reposteria pasteles frappes malteadas",
+    "pasteleria artesanal": "pasteleria pasteles pastel postres reposteria",
+    "dona estela": "desayunos chilaquiles comida casera tortas guisados"
+  };
+
   function matchesRestaurantSearch(restaurant, term) {
     const branch = restaurant.branch || {};
-    const searchableText = normalizeSearchText([
+    const baseText = normalizeSearchText([
       restaurant.name,
       restaurant.description,
       restaurant.category,
@@ -355,8 +374,34 @@
       branch.city,
       branch.state
     ].join(" "));
+    const normalizedName = normalizeSearchText(restaurant.name);
+    const normalizedCategories = (restaurant.categories || [])
+      .map(normalizeSearchText);
+    const aliases = [];
+
+    normalizedCategories.forEach(category => {
+      if (searchAliases[category]) aliases.push(searchAliases[category]);
+    });
+
+    Object.entries(businessAliases).forEach(([business, words]) => {
+      if (normalizedName.includes(business) ||
+          business.includes(normalizedName)) {
+        aliases.push(words);
+      }
+    });
+
+    const searchableText = normalizeSearchText(
+      [baseText, ...aliases].join(" ")
+    );
     const words = normalizeSearchText(term).split(" ").filter(Boolean);
-    return words.length > 0 && words.every(word => searchableText.includes(word));
+
+    if (!words.length) return false;
+
+    return words.every(word =>
+      searchableText.split(" ").some(token =>
+        token === word || token.startsWith(word) || word.startsWith(token)
+      )
+    );
   }
 
   async function searchRestaurants() {
@@ -365,6 +410,10 @@
     if (!term) {
       await loadPublishedRestaurants();
       return;
+    }
+
+    if (!state.allRestaurants.length) {
+      await loadPublishedRestaurants();
     }
 
     elements.searchButton.disabled = true;
