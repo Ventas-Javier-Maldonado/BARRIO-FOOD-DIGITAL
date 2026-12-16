@@ -402,7 +402,6 @@
       restaurant.category,
       ...(restaurant.categories || []),
       branch.name,
-      branch.address,
       branch.neighborhood,
       branch.city,
       branch.state,
