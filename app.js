@@ -188,7 +188,10 @@
           state: row.state,
           latitude: row.branch_latitude,
           longitude: row.branch_longitude,
-          menuUrl: row.public_menu_url
+          menuUrl: row.public_menu_url,
+          openingTime: row.opening_time,
+          closingTime: row.closing_time,
+          servicePeriod: row.service_period || []
         },
         match: row.matched_item_name,
         category: row.matched_category_name,
@@ -220,7 +223,10 @@
         state: branch.state,
         latitude: branch.latitude,
         longitude: branch.longitude,
-        menuUrl: branch.public_menu_url
+        menuUrl: branch.public_menu_url,
+        openingTime: branch.opening_time,
+        closingTime: branch.closing_time,
+        servicePeriod: branch.service_period || []
       } : null,
       category: categoryNames.join(" · "),
       categories: categoryNames,
@@ -310,7 +316,7 @@
       "slug",
       "is_demo",
       "cover_url",
-      "bfd_branches(id,name,address,neighborhood,city,state,latitude,longitude,public_menu_url,is_main,is_active)",
+      "bfd_branches(id,name,address,neighborhood,city,state,latitude,longitude,public_menu_url,opening_time,closing_time,service_period,is_main,is_active)",
       "bfd_restaurant_categories(bfd_categories(name))"
     ].join(",");
 
@@ -381,7 +387,10 @@
       branch.address,
       branch.neighborhood,
       branch.city,
-      branch.state
+      branch.state,
+      branch.openingTime,
+      branch.closingTime,
+      ...(branch.servicePeriod || [])
     ].join(" "));
     const normalizedName = normalizeSearchText(restaurant.name);
     const normalizedCategories = (restaurant.categories || [])
@@ -404,11 +413,25 @@
       const state = normalizeSearchText(branch.state);
       const normalizedRegion = normalizeSearchText(region);
       if (city === normalizedRegion ||
-          (normalizedRegion === "bahia de banderas" && state === "nayarit") ||
+          (normalizedRegion === "bahia de banderas" && state === "nayarit" && city !== "tepic") ||
           (normalizedRegion === "riviera nayarit" && state === "nayarit" && city !== "tepic")) {
         aliases.push(words);
       }
     });
+
+    const periods = (branch.servicePeriod || []).map(normalizeSearchText);
+    if (periods.some(period => ["diurno", "dia", "manana", "desayuno"].includes(period))) {
+      aliases.push("dia diurno manana temprano desayuno almuerzo");
+    }
+    if (periods.some(period => ["vespertino", "tarde"].includes(period))) {
+      aliases.push("tarde vespertino merienda");
+    }
+    if (periods.some(period => ["nocturno", "noche", "cena"].includes(period))) {
+      aliases.push("noche nocturno nocturna cena cenar tarde noche");
+    }
+    if (periods.some(period => ["madrugada", "24 horas", "24h"].includes(period))) {
+      aliases.push("madrugada noche nocturno 24 horas abierto siempre");
+    }
 
     const searchableText = normalizeSearchText(
       [baseText, ...aliases].join(" ")
