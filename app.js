@@ -371,7 +371,7 @@
 
   const regionalSearchAliases = {
     "Tepic": "Tepic Nayarit",
-    "Puerto Vallarta": "Puerto Vallarta Vallarta Jalisco Mismaloya",
+    "Puerto Vallarta": "Puerto Vallarta Vallarta Jalisco",
     "Riviera Nayarit": "Riviera Nayarit Compostela Las Varas La Peñita de Jaltemba Rincon de Guayabitos Guayabitos Chacala Los Ayala Monteon Lo de Marcos San Pancho San Francisco Sayulita Punta de Mita Punta Mita Higuera Blanca La Cruz de Huanacaxtle Cruz de Huanacaxtle Bucerias Mezcales Mezacales Jarretaderas Nuevo Nayarit Bahia de Banderas",
     "Bahía de Banderas": "Bahia de Banderas Bucerias Mezcales Jarretaderas San Vicente San Jose del Valle San Juan de Abajo San Juan San Juen San Ignacio Valle de Banderas El Porvenir El Colomo Mezcalitos La Cruz de Huanacaxtle Punta de Mita Sayulita San Pancho Lo de Marcos"
   };
@@ -379,7 +379,7 @@
   const bahiaBanderasCities = [
     "bahia de banderas", "bucerias", "mezcales", "jarretaderas",
     "san vicente", "san jose del valle", "san juan de abajo",
-    "san juan", "san ignacio", "valle de banderas", "el porvenir",
+    "san juan", "san ignacio", "valle de banderas", "la mision", "el porvenir",
     "el colomo", "mezcalitos", "la cruz de huanacaxtle",
     "punta de mita", "sayulita", "san pancho", "san francisco",
     "lo de marcos", "nuevo nayarit"
