@@ -91,6 +91,22 @@
       : (distance / 1000).toFixed(1) + " km";
   }
 
+  function categoryIcon(name) {
+    const value = String(name || "").toLowerCase();
+    const icons = [
+      { match: /marisco|pescado|ceviche/, art: '<path d="M12 7c-3.7-3.2-7.3-2.4-9-1.5 1.1 1.4 1.1 3.1 0 4.5 1.7.9 5.3 1.7 9-1.5 2.2 2 4.2 2.2 6.2 1.7L22 12l-3.8 1.8c-2 .5-4 .3-6.2-1.8Z" fill="#f58a55" stroke="#8e492d" stroke-width="1.3" stroke-linejoin="round"/><circle cx="7" cy="8.5" r=".8" fill="#fff"/><path d="M12 7c1.2-2 2.7-2.8 4.3-3" fill="none" stroke="#8e492d" stroke-width="1.3" stroke-linecap="round"/><path d="M5 17c1.4-1.5 2.8-1.5 4.2 0s2.8 1.5 4.2 0 2.8-1.5 4.2 0" fill="none" stroke="#42a6a0" stroke-width="1.8" stroke-linecap="round"/>' },
+      { match: /snack|botana|antojito/, art: '<path d="m5 7 14 0-2.2 12H7.2L5 7Z" fill="#f4c64f" stroke="#986d25" stroke-width="1.3" stroke-linejoin="round"/><path d="m7 7 1.2-3 2.2 3 2.1-3 2.2 3 2.2-3 1.1 3" fill="#f7df8b" stroke="#986d25" stroke-width="1.2" stroke-linejoin="round"/><path d="M8 11h8M8.5 14h7" stroke="#fff4c8" stroke-width="1.5" stroke-linecap="round"/><circle cx="17.5" cy="5" r="2" fill="#e8784c"/>' },
+      { match: /taco/, art: '<path d="M3.5 14.5a8.5 8.5 0 0 1 17 0v1H3.5v-1Z" fill="#f4c45b" stroke="#986d25" stroke-width="1.3"/><path d="M5.5 13c1.8-2.2 3.2-1.5 4.4-.2 1.4-2 3.2-1.8 4.3-.1 1.4-1.4 3-1.2 4.3.3" fill="none" stroke="#4f9a55" stroke-width="2" stroke-linecap="round"/><path d="M7 16.5h10" stroke="#d98742" stroke-width="1.5" stroke-linecap="round"/><circle cx="9" cy="12" r="1" fill="#c75c3e"/><circle cx="15.5" cy="11.5" r="1" fill="#c75c3e"/>' },
+      { match: /torta|sandwich|sándwich/, art: '<path d="M4 10c.5-3.5 3.5-5.5 8-5.5s7.5 2 8 5.5H4Z" fill="#e8ad55" stroke="#95632c" stroke-width="1.3"/><path d="M4.5 11h15l-1.2 2.5H5.7L4.5 11Z" fill="#5a9b55" stroke="#38713d" stroke-width="1"/><path d="M5.7 14h12.6l1.2 2.3c-1.5 2-4.1 3-7.5 3s-6-1-7.5-3L5.7 14Z" fill="#e8ad55" stroke="#95632c" stroke-width="1.3"/><path d="M7 10h10" stroke="#f9df9a" stroke-width="1.2" stroke-linecap="round"/>' },
+      { match: /hamburguesa|burger/, art: '<path d="M4 10a8 6 0 0 1 16 0H4Z" fill="#e8a34d" stroke="#925b2a" stroke-width="1.3"/><path d="M4 11h16v2H4z" fill="#62a44e" stroke="#39723c" stroke-width="1"/><path d="M4 13h16l-1.5 2.5h-13L4 13Z" fill="#f2c34d" stroke="#a4772c" stroke-width="1"/><path d="M5 16h14c-.5 2-3 3-7 3s-6.5-1-7-3Z" fill="#d98742" stroke="#925b2a" stroke-width="1.3"/><path d="M8 6.5h.1M12 5.5h.1M16 6.5h.1" stroke="#fff0c8" stroke-width="2" stroke-linecap="round"/>' },
+      { match: /china|asi[aá]tic|oriental/, art: '<path d="M4 10h16c-.5 5.5-3.2 8-8 8s-7.5-2.5-8-8Z" fill="#f3eee1" stroke="#8e5a43" stroke-width="1.3"/><path d="M5 10c2-2 4-2 6 0s4 2 6 0 2-1 3 0" fill="none" stroke="#e39a43" stroke-width="2" stroke-linecap="round"/><path d="m14 4 5 5M17 3l4 4" stroke="#8b5b3e" stroke-width="1.5" stroke-linecap="round"/><path d="M7 13c1 1 2 1 3 0m3 1c1 1 2 1 3 0" fill="none" stroke="#69a65a" stroke-width="1.4" stroke-linecap="round"/>' },
+      { match: /pizza/, art: '<path d="M4 5c5-3 11-3 16 0l-7.2 15.5c-.5 1-1.1 1-1.6 0L4 5Z" fill="#f2c45a" stroke="#986d25" stroke-width="1.3" stroke-linejoin="round"/><path d="M5.5 6.5c4-2 9-2 13 0" stroke="#d75e43" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="8" r="1.4" fill="#d75e43"/><circle cx="14.5" cy="7.5" r="1.4" fill="#d75e43"/><circle cx="12.5" cy="12" r="1.4" fill="#d75e43"/><path d="m12 19 1 2" stroke="#8e5b32" stroke-width="1.2" stroke-linecap="round"/>' }
+    ];
+    const selected = icons.find(icon => icon.match.test(value));
+    const art = selected ? selected.art : '<circle cx="12" cy="12" r="8" fill="#c9e86b" stroke="#397354" stroke-width="1.4"/><path d="M8 12h8M12 8v8" stroke="#397354" stroke-width="1.7" stroke-linecap="round"/>';
+    return '<svg class="category-art" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + art + '</svg>';
+  }
+
   function renderCategories() {
     if (!state.categories.length) {
       elements.categoryList.innerHTML = "";
@@ -100,7 +116,8 @@
     elements.categoryList.innerHTML = state.categories.map(category => (
       '<button class="category-chip" type="button" data-category="' +
       escapeHtml(category.name) + '">' +
-      escapeHtml(category.name) +
+      '<span class="category-icon-wrap">' + categoryIcon(category.name) + '</span>' +
+      '<span class="category-name">' + escapeHtml(category.name) + '</span>' +
       "</button>"
     )).join("");
 
