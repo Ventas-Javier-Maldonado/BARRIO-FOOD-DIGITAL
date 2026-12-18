@@ -28,15 +28,38 @@ html {
 body {
   margin: 0;
   min-width: 320px;
+  background: #dce8dd;
+}
+
+main {
   background-color: #dce8dd;
   background-image:
-    radial-gradient(ellipse at 14% 18%, rgba(73, 133, 91, .22) 0, transparent 38%),
-    radial-gradient(ellipse at 84% 32%, rgba(32, 91, 65, .14) 0, transparent 34%),
-    radial-gradient(ellipse at 42% 82%, rgba(112, 151, 103, .18) 0, transparent 42%),
-    repeating-linear-gradient(2deg, rgba(255,255,255,.12) 0, rgba(255,255,255,.12) 1px, transparent 1px, transparent 5px),
-    repeating-linear-gradient(91deg, rgba(42,83,57,.035) 0, rgba(42,83,57,.035) 1px, transparent 1px, transparent 7px),
+    radial-gradient(ellipse at 14% 18%, rgba(73, 133, 91, .25) 0, transparent 38%),
+    radial-gradient(ellipse at 84% 32%, rgba(32, 91, 65, .19) 0, transparent 34%),
+    radial-gradient(ellipse at 42% 82%, rgba(112, 151, 103, .22) 0, transparent 42%),
+    repeating-linear-gradient(2deg, rgba(255,255,255,.18) 0, rgba(255,255,255,.18) 1px, transparent 1px, transparent 5px),
+    repeating-linear-gradient(91deg, rgba(42,83,57,.05) 0, rgba(42,83,57,.05) 1px, transparent 1px, transparent 7px),
     linear-gradient(135deg, #e6ede4 0%, #d4e2d5 48%, #e0e9df 100%);
   background-attachment: fixed;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  background: #173d30;
+}
+.hero-banner {
+  width: 100%;
+  height: clamp(260px, 48vw, 620px);
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+.category-section,
+.results-section,
+.map-section {
+  background: transparent;
 }
 
 button,
@@ -67,7 +90,8 @@ a {
   margin: 0 auto;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 25px;
 }
 
 .brand {
@@ -127,7 +151,7 @@ a {
 }
 
 .menu-toggle {
-  display: none;
+  display: block;
   width: 42px;
   height: 42px;
   padding: 10px;
