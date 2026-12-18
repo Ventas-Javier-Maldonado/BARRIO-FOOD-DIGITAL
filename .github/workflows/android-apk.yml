@@ -1,4 +1,4 @@
-# Compilación Android automatizada de Barrio Food Digital
+# APK Android de distribución firmada de Barrio Food Digital
 name: Crear APK Android - Barrio Food Digital
 
 on:
@@ -20,8 +20,13 @@ permissions:
 
 jobs:
   build:
-    name: Compilar APK
+    name: Compilar APK firmada
     runs-on: ubuntu-latest
+    env:
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
 
     steps:
       - name: Descargar repositorio
@@ -54,11 +59,10 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Integrar icono de Barrio Food en Android
+      - name: Integrar identidad visual Barrio Food
         run: |
           sudo apt-get update
           sudo apt-get install -y imagemagick
-
           test -f icon-192.png
           test -f icon-512.png
 
@@ -70,27 +74,63 @@ jobs:
               xxhdpi) size=144 ;;
               xxxhdpi) size=192 ;;
             esac
-
             mkdir -p "android/app/src/main/res/mipmap-$density"
             convert icon-512.png -resize "${size}x${size}" "android/app/src/main/res/mipmap-$density/ic_launcher.png"
             convert icon-512.png -resize "${size}x${size}" "android/app/src/main/res/mipmap-$density/ic_launcher_round.png"
           done
 
-          # Se retiran los iconos adaptativos de muestra de Capacitor
-          # para que Android utilice los PNG de Barrio Food generados arriba.
           rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
           rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
 
-      - name: Compilar APK de prueba
+          mkdir -p android/app/src/main/res/values-v31
+          cat > android/app/src/main/res/values-v31/styles.xml <<'EOF'
+          <resources>
+            <style name="AppTheme.NoActionBar">
+              <item name="android:windowSplashScreenBackground">#83F000</item>
+              <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+              <item name="android:windowSplashScreenIconBackgroundColor">#83F000</item>
+            </style>
+          </resources>
+          EOF
+
+      - name: Preparar firma de distribución
+        run: |
+          test -n "$ANDROID_KEYSTORE_BASE64"
+          test -n "$ANDROID_KEYSTORE_PASSWORD"
+          test -n "$ANDROID_KEY_ALIAS"
+          test -n "$ANDROID_KEY_PASSWORD"
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/release-key.jks
+          test -s android/app/release-key.jks
+          cat >> android/app/build.gradle <<'EOF'
+
+          android {
+              signingConfigs {
+                  release {
+                      storeFile file("release-key.jks")
+                      storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                      keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+                  }
+              }
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.release
+                      minifyEnabled false
+                  }
+              }
+          }
+          EOF
+
+      - name: Compilar APK de distribución firmada
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleRelease
 
-      - name: Publicar APK como artefacto
+      - name: Publicar APK firmada
         uses: actions/upload-artifact@v4
         with:
-          name: Barrio-Food-Digital-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: Barrio-Food-Digital-APK-FIRMADA
+          path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
