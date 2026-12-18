@@ -40,10 +40,11 @@ main {
 main::before {
   position: absolute;
   z-index: 0;
-  inset: -4px;
+  inset: 0;
   background-image: url("./images/fondo-secciones-barrio-food.png");
-  background-position: center;
-  background-size: cover;
+  background-position: center top;
+  background-size: 100% auto;
+  background-repeat: repeat-y;
   filter: brightness(.72) blur(1.5px);
   content: "";
   pointer-events: none;
@@ -62,9 +63,9 @@ main > * {
 }
 .hero-banner {
   width: 100%;
-  height: clamp(260px, 48vw, 620px);
+  height: clamp(300px, 42vw, 540px);
   display: block;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
 }
 .category-section,
