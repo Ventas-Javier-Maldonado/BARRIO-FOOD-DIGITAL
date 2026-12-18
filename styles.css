@@ -32,17 +32,26 @@ body {
 }
 
 main {
-  background-color: #dce8dd;
-  background-image:
-    linear-gradient(rgba(219, 235, 218, .62), rgba(219, 235, 218, .62)),
-    url("./images/fondo-secciones-barrio-food.png"),
-    radial-gradient(ellipse at 14% 18%, rgba(73, 133, 91, .25) 0, transparent 38%),
-    radial-gradient(ellipse at 84% 32%, rgba(32, 91, 65, .19) 0, transparent 34%),
-    radial-gradient(ellipse at 42% 82%, rgba(112, 151, 103, .22) 0, transparent 42%),
-    repeating-linear-gradient(2deg, rgba(255,255,255,.18) 0, rgba(255,255,255,.18) 1px, transparent 1px, transparent 5px),
-    repeating-linear-gradient(91deg, rgba(42,83,57,.05) 0, rgba(42,83,57,.05) 1px, transparent 1px, transparent 7px),
-    linear-gradient(135deg, #e6ede4 0%, #d4e2d5 48%, #e0e9df 100%);
-  background-attachment: fixed;
+  position: relative;
+  isolation: isolate;
+  background: #193b2e;
+}
+
+main::before {
+  position: absolute;
+  z-index: 0;
+  inset: -4px;
+  background-image: url("./images/fondo-secciones-barrio-food.png");
+  background-position: center;
+  background-size: cover;
+  filter: brightness(.72) blur(1.5px);
+  content: "";
+  pointer-events: none;
+}
+
+main > * {
+  position: relative;
+  z-index: 1;
 }
 
 .hero {
@@ -706,25 +715,23 @@ a {
 
 .aside-card {
   position: relative;
-  isolation: isolate;
   overflow: hidden;
+  height: 245px;
   min-height: 245px;
-  padding: 28px 24px;
+  padding: 0;
   border-radius: 16px;
-  background-color: #e7eee7;
-  background-image: none;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 82%;
+  background: #e7eee7;
   box-shadow: 0 12px 26px rgba(16,56,46,.16);
 }
-.aside-card::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: transparent;
-  content: "";
+
+.aside-card img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center;
 }
+
 
 .aside-kicker {
   color: #ffffff;
