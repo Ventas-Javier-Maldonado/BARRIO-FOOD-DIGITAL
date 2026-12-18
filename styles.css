@@ -1727,3 +1727,24 @@ a {
     height: 82px;
   }
 }
+
+
+/* FRANJA COMERCIAL A TODO EL ANCHO, CON ALTURA COMPACTA */
+@media (min-width: 761px) {
+  .advertise-section {
+    width: 100%;
+    padding: 18px 3vw;
+  }
+  .advertise-inner {
+    width: 100%;
+    max-width: none;
+    grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+    gap: 3vw;
+  }
+  .advertise-copy {
+    max-width: 100%;
+  }
+  .advertise-contact-card {
+    max-width: none;
+  }
+}
