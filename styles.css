@@ -34,6 +34,8 @@ body {
 main {
   background-color: #dce8dd;
   background-image:
+    linear-gradient(rgba(219, 235, 218, .72), rgba(219, 235, 218, .72)),
+    url("./images/muro-verde-barrio-food.webp"),
     radial-gradient(ellipse at 14% 18%, rgba(73, 133, 91, .25) 0, transparent 38%),
     radial-gradient(ellipse at 84% 32%, rgba(32, 91, 65, .19) 0, transparent 34%),
     radial-gradient(ellipse at 42% 82%, rgba(112, 151, 103, .22) 0, transparent 42%),
@@ -703,13 +705,31 @@ a {
 }
 
 .aside-card {
-  padding: 24px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 245px;
+  padding: 28px 24px;
   border-radius: 16px;
-  background: var(--surface);
+  background-color: #83f000;
+  background-image: url("./images/barrio-food-marca-agua.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 82%;
+  box-shadow: 0 12px 26px rgba(16,56,46,.16);
+}
+.aside-card::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: rgba(131,240,0,.76);
+  content: "";
 }
 
 .aside-kicker {
-  color: var(--green-700);
+  color: #ffffff;
+  -webkit-text-stroke: .8px #101810;
+  paint-order: stroke fill;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 1.2px;
@@ -717,15 +737,23 @@ a {
 
 .aside-card h3 {
   margin: 13px 0 8px;
+  color: #ffffff;
   font-family: "Manrope", sans-serif;
-  font-size: 22px;
+  font-size: 25px;
+  font-weight: 900;
+  -webkit-text-stroke: 1px #101810;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 2px rgba(0,0,0,.22);
   line-height: 1.2;
   letter-spacing: -.7px;
 }
 
 .aside-card p {
   margin: 0;
-  color: var(--muted);
+  color: #ffffff;
+  font-weight: 800;
+  -webkit-text-stroke: .45px #101810;
+  paint-order: stroke fill;
   font-size: 12px;
   line-height: 1.7;
 }
