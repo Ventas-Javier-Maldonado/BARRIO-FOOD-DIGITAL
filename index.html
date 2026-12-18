@@ -15,18 +15,15 @@
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#" aria-label="Barrio Food Digital, inicio">
-        <img class="brand-logo" src="./images/barrio-food-logo.svg" alt="Barrio Food">
-      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
       <nav class="desktop-nav" aria-label="Navegación principal">
         <a href="#categorias">Categorías</a>
         <a href="#resultados">Restaurantes</a>
         <a href="#mapa">Mapa</a>
         <a href="#anuncia">Anúnciate</a>
       </nav>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
     </div>
     <nav class="mobile-nav" id="mobileNav" aria-label="Menú móvil" hidden>
       <a href="#categorias">Categorías</a>
@@ -37,31 +34,23 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> EL SABOR DE TU BARRIO, A UN CLIC</p>
-          <h1>¿Qué se te<br><span>antoja hoy?</span></h1>
-          <p class="hero-description">Encuentra ese platillo que tienes en mente y descubre qué restaurantes lo ofrecen cerca de ti.</p>
-        </div>
-        <div class="search-panel" role="search">
-          <label class="search-label" for="dishSearch">BUSCA NEGOCIO, PLATILLO O CATEGORÍA</label>
-          <div class="search-row">
-            <span class="search-icon" aria-hidden="true">⌕</span>
-            <input id="dishSearch" type="search" placeholder="Escribe un negocio, platillo o categoría" autocomplete="off">
-            <button id="searchButton" class="search-button" type="button">BUSCAR</button>
-          </div>
-          <div class="search-meta">
-            <span id="locationStatus">Puedes buscar sin activar tu ubicación.</span>
-            <button id="locationButton" class="location-button" type="button">Usar mi ubicación</button>
-          </div>
-        </div>
-        <div class="hero-orbit orbit-one"></div>
-        <div class="hero-orbit orbit-two"></div>
-      </div>
+    <section class="hero" aria-label="Barrio Food">
+      <img class="hero-banner" src="./images/banner-barrio-food.jpg" alt="Barrio Food">
     </section>
 
     <section class="category-section section-shell" id="categorias">
+      <div class="search-panel" role="search">
+        <label class="search-label" for="dishSearch">BUSCA NEGOCIO, PLATILLO O CATEGORÍA</label>
+        <div class="search-row">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="dishSearch" type="search" placeholder="Escribe un negocio, platillo o categoría" autocomplete="off">
+          <button id="searchButton" class="search-button" type="button">BUSCAR</button>
+        </div>
+        <div class="search-meta">
+          <span id="locationStatus">Puedes buscar sin activar tu ubicación.</span>
+          <button id="locationButton" class="location-button" type="button">Usar mi ubicación</button>
+        </div>
+      </div>
       <div class="section-heading">
         <div>
           <p class="eyebrow eyebrow-dark">EXPLORA A TU MANERA</p>
@@ -92,11 +81,9 @@
         </div>
         <aside class="results-aside">
           <div class="aside-card">
-            <span class="aside-kicker">BARRIO FOOD, DIGITAL</span>
+            <span class="aside-kicker">BARRIO FOOD</span>
             <h3>El antojo te encuentra.</h3>
-            <p>Busca por platillo y descubre qué negocio lo prepara.</p>
-            <div class="aside-line"></div>
-            <span class="aside-foot">Restaurantes locales · Menús públicos</span>
+            <p>Descubre los sabores y negocios de tu barrio.</p>
           </div>
         </aside>
       </div>
@@ -133,9 +120,7 @@
 
   <footer class="site-footer" id="contacto">
     <div class="footer-inner">
-      <a class="brand footer-brand" href="#" aria-label="Barrio Food Digital, inicio">
-        <img class="brand-logo" src="./images/barrio-food-logo.svg" alt="Barrio Food">
-      </a>
+      <a class="footer-wordmark" href="#" aria-label="Barrio Food inicio">BARRIO FOOD</a>
       <p>Encuentra lo que se te antoja.</p>
       <span class="footer-legal">Una iniciativa de Barrio Digital</span>
     </div>
