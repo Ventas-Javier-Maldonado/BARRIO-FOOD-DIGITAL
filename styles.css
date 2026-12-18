@@ -28,7 +28,15 @@ html {
 body {
   margin: 0;
   min-width: 320px;
-  background: var(--paper);
+  background-color: #dce8dd;
+  background-image:
+    radial-gradient(ellipse at 14% 18%, rgba(73, 133, 91, .22) 0, transparent 38%),
+    radial-gradient(ellipse at 84% 32%, rgba(32, 91, 65, .14) 0, transparent 34%),
+    radial-gradient(ellipse at 42% 82%, rgba(112, 151, 103, .18) 0, transparent 42%),
+    repeating-linear-gradient(2deg, rgba(255,255,255,.12) 0, rgba(255,255,255,.12) 1px, transparent 1px, transparent 5px),
+    repeating-linear-gradient(91deg, rgba(42,83,57,.035) 0, rgba(42,83,57,.035) 1px, transparent 1px, transparent 7px),
+    linear-gradient(135deg, #e6ede4 0%, #d4e2d5 48%, #e0e9df 100%);
+  background-attachment: fixed;
 }
 
 button,
