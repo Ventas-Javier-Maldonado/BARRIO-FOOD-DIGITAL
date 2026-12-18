@@ -1748,3 +1748,216 @@ a {
     max-width: none;
   }
 }
+
+
+/* BARRIO FOOD · FRANJA COMERCIAL INTEGRADA, SIN TARJETA EXTERIOR */
+.advertise-section {
+  width: 100%;
+  padding: 22px clamp(24px, 6vw, 90px) 18px;
+  background: #83f000;
+}
+.advertise-inner {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  align-items: center;
+  gap: clamp(28px, 7vw, 110px);
+}
+.advertise-copy {
+  max-width: none;
+}
+.advertise-copy .eyebrow {
+  margin: 0 0 5px;
+}
+.advertise-copy h2 {
+  margin: 0 0 6px;
+  font-size: clamp(27px, 2.7vw, 36px);
+  line-height: 1.04;
+}
+.advertise-copy > p:not(.eyebrow) {
+  max-width: 520px;
+  margin: 0 0 10px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.advertise-offer-details {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.advertise-offer-details .offer-label {
+  display: block;
+  margin: 0 0 2px;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+.advertise-contact-card .offer-pricing,
+.advertise-offer-details .offer-pricing {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px 20px;
+  margin: 0;
+}
+.advertise-offer-details .offer-price {
+  margin: 0;
+  font-size: 27px;
+  line-height: 1.15;
+}
+.advertise-offer-details .offer-monthly {
+  font-size: 22px;
+  line-height: 1.15;
+}
+.advertise-offer-details .offer-price small,
+.advertise-offer-details .offer-monthly small {
+  font-size: 9px;
+  font-weight: 600;
+}
+.advertise-offer-details .advertise-presence {
+  margin: 3px 0 5px;
+  font-size: 10px;
+}
+.advertise-contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 18px;
+}
+.advertise-contact-row .advertise-contact-link {
+  display: inline-block;
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.3;
+}
+.advertise-qr-block {
+  width: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  text-align: center;
+}
+.advertise-qr-block h3 {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: .5px;
+}
+.advertise-qr-link {
+  width: 142px;
+  height: 142px;
+  padding: 5px;
+  margin: 0;
+  display: block;
+  background: #ffffff;
+  border-radius: 5px;
+  box-shadow: none;
+}
+.advertise-qr-link img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+.advertise-qr-block .barrio-digital-signature {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 1px;
+  font-size: 7px;
+}
+.advertise-qr-block .barrio-digital-signature span {
+  width: 15px;
+  height: 15px;
+}
+.site-footer {
+  border-top: 1px solid rgba(16,56,46,.22);
+}
+.footer-inner {
+  min-height: 62px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+@media (max-width: 760px) {
+  .advertise-section {
+    padding: 22px 20px 18px;
+  }
+  .advertise-inner {
+    grid-template-columns: minmax(0, 1fr) 130px;
+    gap: 16px;
+  }
+  .advertise-copy h2 {
+    font-size: clamp(25px, 5vw, 31px);
+  }
+  .advertise-offer-details .offer-price {
+    font-size: 23px;
+  }
+  .advertise-offer-details .offer-monthly {
+    font-size: 19px;
+  }
+  .advertise-contact-row {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .advertise-qr-block {
+    width: 130px;
+  }
+  .advertise-qr-link {
+    width: 116px;
+    height: 116px;
+  }
+  .footer-inner {
+    min-height: 58px;
+  }
+}
+@media (max-width: 480px) {
+  .advertise-inner {
+    grid-template-columns: minmax(0, 1fr) 104px;
+    gap: 10px;
+  }
+  .advertise-copy h2 {
+    font-size: 24px;
+  }
+  .advertise-copy > p:not(.eyebrow) {
+    font-size: 10px;
+  }
+  .advertise-offer-details .offer-pricing {
+    gap: 4px 10px;
+  }
+  .advertise-offer-details .offer-price {
+    font-size: 21px;
+  }
+  .advertise-offer-details .offer-monthly {
+    font-size: 17px;
+  }
+  .advertise-offer-details .offer-price small,
+  .advertise-offer-details .offer-monthly small {
+    font-size: 8px;
+  }
+  .advertise-contact-row .advertise-contact-link {
+    font-size: 8px;
+    overflow-wrap: anywhere;
+  }
+  .advertise-qr-block {
+    width: 104px;
+  }
+  .advertise-qr-link {
+    width: 96px;
+    height: 96px;
+  }
+  .advertise-qr-block h3 {
+    font-size: 8px;
+  }
+  .footer-inner {
+    gap: 8px;
+  }
+}
