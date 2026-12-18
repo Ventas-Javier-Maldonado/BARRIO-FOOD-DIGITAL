@@ -2018,3 +2018,21 @@ a {
     margin-left: 0;
   }
 }
+
+
+/* Enlace público visible debajo del QR */
+.advertise-public-link {
+  display: block;
+  max-width: 190px;
+  margin-top: 3px;
+  color: #eaffcc;
+  font-size: 9px;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: underline;
+  text-decoration-color: rgba(234,255,204,.65);
+  overflow-wrap: anywhere;
+}
+.advertise-public-link:hover {
+  color: #ffffff;
+}
