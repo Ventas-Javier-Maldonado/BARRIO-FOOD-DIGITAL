@@ -1432,3 +1432,25 @@ a {
     width: min(100%, 360px);
   }
 }
+
+
+/* PRECIOS: INSCRIPCIÓN Y MENSUALIDAD */
+.offer-pricing {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 0;
+}
+.offer-pricing .offer-price {
+  margin: 0;
+}
+.offer-monthly {
+  color: #eaffcc;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.15;
+}
+.offer-monthly small {
+  font-size: 10px;
+  font-weight: 700;
+}
