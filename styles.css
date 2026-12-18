@@ -1296,3 +1296,73 @@ a {
   background: rgba(155, 56, 92, .96);
   color: #ffffff;
 }
+
+
+/* TARJETA DE REGISTRO CON QR */
+.aside-register-card {
+  height: auto;
+  min-height: 0;
+  padding: 15px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: #83f000;
+  text-align: center;
+}
+.aside-register-card .aside-brand-logo {
+  width: 100%;
+  height: 112px;
+  object-fit: contain;
+  object-position: center;
+}
+.aside-qr-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.aside-qr-title {
+  margin: 0;
+  color: #10382e;
+  font-family: "Manrope", sans-serif;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+.aside-qr-copy {
+  max-width: 220px;
+  margin: 7px 0 11px;
+  color: #244b35;
+  font-size: 11px;
+  line-height: 1.45;
+}
+.aside-qr-link {
+  width: 164px;
+  height: 164px;
+  padding: 8px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 5px 16px rgba(16,56,46,.16);
+}
+.aside-register-card .aside-qr-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+.aside-qr-caption {
+  margin-top: 10px;
+  color: #10382e;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.1px;
+}
+@media (max-width: 850px) {
+  .aside-register-card {
+    max-width: 360px;
+    margin: 0 auto;
+  }
+}
