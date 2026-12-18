@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 190" role="img" aria-labelledby="title desc">
+  <title id="title">Barrio Food</title>
+  <desc id="desc">BARRIO en verde neón, FOOD en blanco y una sonrisa verde debajo.</desc>
+  <defs>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="900" text-anchor="middle">
+    <text x="280" y="78" font-size="82" letter-spacing="1" fill="#39FF14" filter="url(#glow)">BARRIO</text>
+    <text x="280" y="148" font-size="76" letter-spacing="8" fill="#FFFFFF">FOOD</text>
+  </g>
+  <path d="M155 161 Q280 213 405 161" fill="none" stroke="#39FF14" stroke-width="10" stroke-linecap="round" filter="url(#glow)"/>
+</svg>
