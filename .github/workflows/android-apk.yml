@@ -1,4 +1,5 @@
 # APK Android de distribución firmada de Barrio Food Digital
+# Compilación de distribución activada tras configurar los secretos de firma.
 name: Crear APK Android - Barrio Food Digital
 
 on:
