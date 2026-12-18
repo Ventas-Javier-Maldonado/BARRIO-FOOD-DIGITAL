@@ -617,7 +617,7 @@ a {
   left: 24px;
   width: 104px;
   height: 104px;
-  padding: 6px;
+  padding: 0;
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -632,7 +632,7 @@ a {
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: cover;
+  object-fit: fill;
   object-position: center;
 }
 
@@ -731,7 +731,7 @@ a {
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
 }
 
@@ -768,12 +768,8 @@ a {
   line-height: 1.7;
 }
 
-.aside-line {
-  width: 38px;
-  height: 3px;
-  margin: 20px 0 13px;
-  border-radius: 3px;
-  background: var(--lime);
+ .aside-line {
+  display: none;
 }
 
 .aside-foot {
@@ -1145,7 +1141,7 @@ a {
     left: 13px;
     width: 72px;
     height: 72px;
-    padding: 5px;
+    padding: 0;
     border-radius: 10px;
   }
 
