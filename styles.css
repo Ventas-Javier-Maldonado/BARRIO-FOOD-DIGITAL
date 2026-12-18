@@ -1961,3 +1961,60 @@ a {
     gap: 8px;
   }
 }
+
+
+/* CIERRE INTEGRADO: SIN RAYA NI FRANJA INFERIOR SEPARADA */
+.site-footer {
+  display: none !important;
+  border: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.advertise-section {
+  padding-bottom: 12px;
+  margin-bottom: 0;
+  border: 0 !important;
+  box-shadow: none;
+}
+.advertise-inner {
+  row-gap: 10px;
+}
+.advertise-brandline {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0;
+  padding: 9px 0 0;
+  border: 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: #10382e;
+}
+.advertise-brandline .footer-wordmark {
+  color: #10382e;
+  font-family: "Manrope", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .3px;
+  text-decoration: none;
+}
+.advertise-brandline p {
+  margin: 0;
+  color: #244b35;
+  font-size: 10px;
+}
+.advertise-brandline .footer-legal {
+  margin-left: auto;
+  color: #315b3c;
+  font-size: 9px;
+}
+@media (max-width: 480px) {
+  .advertise-brandline {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+  .advertise-brandline .footer-legal {
+    width: 100%;
+    margin-left: 0;
+  }
+}
