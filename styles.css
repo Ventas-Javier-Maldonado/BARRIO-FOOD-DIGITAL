@@ -4,8 +4,8 @@
   --green-800: #1d5944;
   --green-700: #287354;
   --green-600: #358b5d;
-  --lime: #c9e86b;
-  --lime-soft: #eaf4c9;
+  --lime: #83f000;
+  --lime-soft: #eaffcc;
   --ink: #17251f;
   --muted: #718078;
   --line: #e6ece7;
@@ -34,8 +34,8 @@ body {
 main {
   background-color: #dce8dd;
   background-image:
-    linear-gradient(rgba(219, 235, 218, .72), rgba(219, 235, 218, .72)),
-    url("./images/muro-verde-barrio-food.webp"),
+    linear-gradient(rgba(219, 235, 218, .62), rgba(219, 235, 218, .62)),
+    url("./images/fondo-secciones-barrio-food.png"),
     radial-gradient(ellipse at 14% 18%, rgba(73, 133, 91, .25) 0, transparent 38%),
     radial-gradient(ellipse at 84% 32%, rgba(32, 91, 65, .19) 0, transparent 34%),
     radial-gradient(ellipse at 42% 82%, rgba(112, 151, 103, .22) 0, transparent 42%),
@@ -309,7 +309,7 @@ a {
 
 .search-button:hover {
   transform: translateY(-1px);
-  background: #d8f28a;
+  background: #a5ff38;
 }
 
 .search-meta {
@@ -696,7 +696,7 @@ a {
 
 .menu-link:hover {
   transform: translateY(-1px);
-  background: #dcf394;
+  background: #a5ff38;
 }
 
 .results-aside {
@@ -711,8 +711,8 @@ a {
   min-height: 245px;
   padding: 28px 24px;
   border-radius: 16px;
-  background-color: #83f000;
-  background-image: url("./images/barrio-food-marca-agua.png");
+  background-color: #e7eee7;
+  background-image: none;
   background-repeat: no-repeat;
   background-position: center;
   background-size: 82%;
@@ -722,7 +722,7 @@ a {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: rgba(131,240,0,.76);
+  background: transparent;
   content: "";
 }
 
@@ -795,8 +795,8 @@ a {
 
 .advertise-section {
   padding: 52px 24px;
-  background: var(--green-900);
-  color: #ffffff;
+  background: #83f000;
+  color: #10382e;
 }
 
 .advertise-inner {
@@ -824,7 +824,7 @@ a {
 .advertise-copy p:last-child {
   max-width: 460px;
   margin: 14px 0 0;
-  color: #d0dfd6;
+  color: #244b35;
   font-size: 13px;
   line-height: 1.7;
 }
@@ -878,8 +878,8 @@ a {
 }
 
 .site-footer {
-  background: #0b2b23;
-  color: #dce8e1;
+  background: #83f000;
+  color: #10382e;
 }
 
 .footer-inner {
@@ -904,13 +904,13 @@ a {
 
 .footer-inner p {
   margin: 0;
-  color: #aebfb5;
+  color: #244b35;
   font-size: 11px;
 }
 
 .footer-legal {
   margin-left: auto;
-  color: #8fa397;
+  color: #315b3c;
   font-size: 10px;
 }
 
