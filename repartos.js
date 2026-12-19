@@ -109,15 +109,31 @@
       ? esc(member.bfd_restaurants?.name || "Restaurante")
       : esc(courier.full_name || "Repartidor");
     workspace.innerHTML = '<div class="delivery-session-head"><div><span class="delivery-role-label">' + (role === "restaurant" ? "CUENTA DE RESTAURANTE" : "CUENTA DE REPARTIDOR") + '</span><h3>' + label + '</h3></div><button class="secondary" id="deliveryLogout" type="button">SALIR</button></div>' +
-      (role === "restaurant" ? '<form id="deliveryRequestForm" class="delivery-request-form"><h3>Solicitar un reparto</h3><label>Destino<input name="destination" maxlength="240" required placeholder="Dirección o punto de entrega"></label><label>Zona<input name="zone" maxlength="120" placeholder="Colonia o zona"></label><label>Detalles<textarea name="details" maxlength="1000" placeholder="Referencias para localizar la entrega"></textarea></label><label>Pago ofrecido (MXN)<input name="offered_amount" type="number" min="0" step="0.50" required></label><button type="submit">PUBLICAR SERVICIO</button></form>' : '<p class="delivery-courier-note">Los servicios disponibles se muestran abajo. Acepta uno para asignarlo a tu cuenta.</p>') +
+      (role === "restaurant" ? '<form id="deliveryRequestForm" class="delivery-request-form"><h3>Solicitar un reparto</h3><label>Destino<input name="destination" maxlength="240" required placeholder="Dirección o punto de entrega"></label><label>Zona<input name="zone" maxlength="120" placeholder="Colonia o zona"></label><label>Detalles<textarea name="details" maxlength="1000" placeholder="Referencias para localizar la entrega"></textarea></label><label>Pago ofrecido (MXN)<input name="offered_amount" type="number" min="0" step="0.50" required></label><button type="submit">PUBLICAR SERVICIO</button></form>' : '<div class="delivery-courier-note"><p>Disponibilidad: <strong>' + esc(courier.availability_status) + '</strong></p><button class="secondary" id="deliveryAvailability" type="button" ' + (courier.availability_status === "busy" ? "disabled" : "") + '>' + (courier.availability_status === "available" ? "PAUSAR DISPONIBILIDAD" : "PONERME DISPONIBLE") + '</button><p>Los servicios disponibles se muestran abajo. Acepta uno para asignarlo a tu cuenta.</p></div>') +
       '<div class="delivery-list-heading"><h3>' + (role === "restaurant" ? "Servicios de tu restaurante" : "Servicios disponibles y mis entregas") + '</h3><button class="secondary" id="deliveryRefresh" type="button">ACTUALIZAR</button></div><div id="deliveryServiceList" class="delivery-service-list"></div>';
     $("deliveryLogout").addEventListener("click", logout);
+    const availabilityButton = $("deliveryAvailability");
+    if (availabilityButton) availabilityButton.addEventListener("click", toggleAvailability);
     $("deliveryRefresh").addEventListener("click", () => refresh().catch(error => say(error.message, true)));
     if (role === "restaurant") {
       $("deliveryRequestForm").addEventListener("submit", publish);
     }
     workspace.addEventListener("click", handleActions);
     await refresh();
+  }
+
+  async function toggleAvailability() {
+    const next = courier.availability_status === "available" ? "unavailable" : "available";
+    try {
+      courier = await request("/rest/v1/rpc/bfd_set_courier_availability", {
+        method: "POST",
+        body: JSON.stringify({ p_status: next })
+      });
+      say(next === "available" ? "Ahora apareces como disponible." : "Tu disponibilidad quedó pausada.");
+      await showWorkspace();
+    } catch (error) {
+      say(error.message, true);
+    }
   }
 
   async function publish(event) {
