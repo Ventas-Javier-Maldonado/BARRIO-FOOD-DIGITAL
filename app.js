@@ -17,10 +17,12 @@
     mapCaption: document.getElementById("mapCaption"),
     toast: document.getElementById("toast"),
     menuToggle: document.getElementById("menuToggle"),
-    mobileNav: document.getElementById("mobileNav")
+    mobileNav: document.getElementById("mobileNav"),
+    promotionsList: document.getElementById("promotionsList")
   };
 
   const state = {
+    promotions: [],
     categories: [],
     restaurants: [],
     allRestaurants: [],
@@ -168,6 +170,76 @@
         ? restaurants.length + (restaurants.length === 1 ? " lugar" : " lugares")
         : "Aún sin lugares"
     );
+  }
+
+  function renderPromotions() {
+    if (!elements.promotionsList) return;
+
+    if (!state.promotions.length) {
+      elements.promotionsList.innerHTML = `
+        <div class="promotions-empty">
+          <span class="promotions-empty-icon" aria-hidden="true">%</span>
+          <div>
+            <h3>Muy pronto encontrarás promociones aquí</h3>
+            <p>Estamos preparando las primeras ofertas de los negocios participantes.</p>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    elements.promotionsList.innerHTML = state.promotions.map(promotion => {
+      const image = safeUrl(promotion.image_url);
+      const restaurant = promotion.bfd_restaurants || {};
+      const branches = restaurant.bfd_branches || [];
+      const mainBranch = branches.find(branch => branch.is_main && branch.is_active) ||
+        branches.find(branch => branch.is_active) || {};
+      const destination = safeUrl(promotion.destination_url) ||
+        safeUrl(mainBranch.public_menu_url);
+
+      const cardContent = `
+        ${image
+          ? '<img class="promotion-card-image" src="' + escapeHtml(image) + '" alt="" loading="lazy">'
+          : '<span class="promotion-card-image promotion-card-image-fallback"></span>'}
+        <span class="promotion-card-shade"></span>
+        <span class="promotion-card-copy">
+          <span class="promotion-card-label">PROMOCIÓN ACTIVA</span>
+          <h3>${escapeHtml(promotion.title)}</h3>
+          <p>${escapeHtml(restaurant.name || "Negocio participante")}${promotion.description ? " · " + escapeHtml(promotion.description) : ""}</p>
+        </span>
+      `;
+
+      return destination
+        ? '<a class="promotion-card" href="' + escapeHtml(destination) + '" aria-label="' +
+          escapeHtml(promotion.title + " en " + (restaurant.name || "el restaurante")) + '">' +
+          cardContent + '</a>'
+        : '<article class="promotion-card promotion-card-disabled" aria-label="' +
+          escapeHtml(promotion.title) + '">' + cardContent + '</article>';
+    }).join("");
+  }
+
+  async function loadActivePromotions() {
+    const now = new Date().toISOString();
+    const select = [
+      "id",
+      "title",
+      "description",
+      "image_url",
+      "destination_url",
+      "ends_at",
+      "sort_order",
+      "bfd_restaurants(name,bfd_branches(public_menu_url,is_main,is_active))"
+    ].join(",");
+
+    const data = await apiRequest(
+      "/rest/v1/bfd_promotions?select=" + encodeURIComponent(select) +
+      "&is_active=eq.true&starts_at=lte." + encodeURIComponent(now) +
+      "&ends_at=gt." + encodeURIComponent(now) +
+      "&order=sort_order.asc,ends_at.asc"
+    );
+
+    state.promotions = data || [];
+    renderPromotions();
   }
 
   function normalizeRestaurant(row, isSearchResult = false) {
@@ -664,7 +736,8 @@
     try {
       await Promise.all([
         loadCategories(),
-        loadPublishedRestaurants()
+        loadPublishedRestaurants(),
+        loadActivePromotions()
       ]);
     } catch (error) {
       elements.restaurantList.innerHTML = `
