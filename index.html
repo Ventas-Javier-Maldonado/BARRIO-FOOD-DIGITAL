@@ -23,6 +23,8 @@
         <a href="#resultados">Restaurantes</a>
         <a href="#mapa">Mapa</a>
         <a href="#anuncia">Anúnciate</a>
+      <a href="#" id="deliveryOpenMobile">Repartos</a>
+        <a href="#" id="deliveryOpenLink">Repartos</a>
       </nav>
     </div>
     <nav class="mobile-nav" id="mobileNav" aria-label="Menú móvil" hidden>
@@ -165,10 +167,28 @@
 
 
 
+
+  <section class="delivery-overlay" id="deliveryOverlay" hidden aria-label="Servicio de repartos">
+    <div class="delivery-dialog" role="dialog" aria-modal="true" aria-labelledby="deliveryTitle">
+      <button class="delivery-close" id="deliveryClose" type="button" aria-label="Cerrar">×</button>
+      <div class="delivery-brand">BARRIO FOOD <span>REPARTOS</span></div>
+      <h2 id="deliveryTitle">Acceso al servicio de repartos</h2>
+      <p class="delivery-lead">Ingresa con la cuenta que te proporcionó la administración de Barrio Food.</p>
+      <form id="deliveryLoginForm" class="delivery-login-form">
+        <label>Correo electrónico<input id="deliveryEmail" type="email" autocomplete="username" required></label>
+        <label>Contraseña<input id="deliveryPassword" type="password" autocomplete="current-password" required></label>
+        <button type="submit" id="deliveryLoginButton">ENTRAR</button>
+      </form>
+      <p class="delivery-message" id="deliveryMessage" role="status"></p>
+      <div class="delivery-workspace" id="deliveryWorkspace" hidden></div>
+    </div>
+  </section>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="./config.js"></script>
   <script src="./app.js"></script>
+  <script src="./repartos.js"></script>
 </body>
 </html>
