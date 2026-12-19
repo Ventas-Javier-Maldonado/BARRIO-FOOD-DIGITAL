@@ -92,20 +92,31 @@ jobs:
           mkdir -p android/app/src/main/res/drawable-nodpi
           convert icon-512.png -fuzz 8% -trim +repage -resize 500x500 -gravity center -background '#83F000' -extent 512x512 PNG32:android/app/src/main/res/drawable-nodpi/barrio_food_splash.png
 
-          mkdir -p android/app/src/main/res/values-v31
-          cat > android/app/src/main/res/values-v31/styles.xml <<'EOF'
+          mkdir -p android/app/src/main/res/values android/app/src/main/res/values-v31
+          cat > android/app/src/main/res/values/styles.xml <<'EOF'
           <resources>
-            <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">
+            <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
               <item name="android:windowBackground">#10382e</item>
               <item name="android:statusBarColor">#10382e</item>
               <item name="android:windowLightStatusBar">false</item>
               <item name="android:navigationBarColor">#10382e</item>
               <item name="android:windowLightNavigationBar">false</item>
             </style>
+            <style name="AppTheme.NoActionBar" parent="AppTheme">
+              <item name="android:windowBackground">#10382e</item>
+            </style>
+            <style name="AppTheme.NoActionBarLaunch" parent="AppTheme">
+              <item name="android:windowBackground">#83F000</item>
+            </style>
+          </resources>
+          EOF
+
+          cat > android/app/src/main/res/values-v31/styles.xml <<'EOF'
+          <resources>
             <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
-              <item name="android:windowSplashScreenBackground">#83F000</item>
-              <item name="android:windowSplashScreenAnimatedIcon">@drawable/barrio_food_splash</item>
-              <item name="android:windowSplashScreenIconBackgroundColor">#83F000</item>
+              <item name="windowSplashScreenBackground">#83F000</item>
+              <item name="windowSplashScreenAnimatedIcon">@drawable/barrio_food_splash</item>
+              <item name="windowSplashScreenIconBackgroundColor">#83F000</item>
               <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
             </style>
           </resources>
