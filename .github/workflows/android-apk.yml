@@ -83,12 +83,17 @@ jobs:
           rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
           rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
 
+          # Logo exclusivo para la pantalla de apertura: recorta el margen vacío
+          # del archivo original y amplía la marca sin modificar el icono instalado.
+          mkdir -p android/app/src/main/res/drawable-nodpi
+          convert icon-512.png -fuzz 8% -trim +repage -resize 470x470 -gravity center -background none -extent 512x512 PNG32:android/app/src/main/res/drawable-nodpi/barrio_food_splash.png
+
           mkdir -p android/app/src/main/res/values-v31
           cat > android/app/src/main/res/values-v31/styles.xml <<'EOF'
           <resources>
             <style name="AppTheme.NoActionBar">
               <item name="android:windowSplashScreenBackground">#83F000</item>
-              <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+              <item name="android:windowSplashScreenAnimatedIcon">@drawable/barrio_food_splash</item>
               <item name="android:windowSplashScreenIconBackgroundColor">#83F000</item>
             </style>
           </resources>
