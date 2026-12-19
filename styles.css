@@ -2283,3 +2283,10 @@ a {
     height: 190px;
   }
 }
+
+.promotion-card-image-fallback {
+  background: radial-gradient(circle at 78% 20%, rgba(131,240,0,.35), transparent 34%), linear-gradient(135deg, #245b43, #10382e 72%);
+}
+.promotion-card-disabled {
+  cursor: default;
+}
