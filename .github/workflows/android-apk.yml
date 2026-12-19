@@ -14,6 +14,7 @@ on:
       - "config.js"
       - "icon-192.png"
       - "icon-512.png"
+      - "images/**"
       - ".github/workflows/android-apk.yml"
 
 permissions:
@@ -53,6 +54,9 @@ jobs:
         run: |
           mkdir -p www
           cp index.html styles.css app.js config.js www/
+          cp -R images www/images
+          test -f www/images/banner-barrio-food.png
+          test -f www/images/logo-flotante.png
           npm init -y
           npm install @capacitor/core@^8 @capacitor/android@^8
           npm install --save-dev @capacitor/cli@^8
@@ -83,18 +87,26 @@ jobs:
           rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
           rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
 
-          # Logo exclusivo para la pantalla de apertura: recorta el margen vacío
-          # del archivo original y amplía la marca sin modificar el icono instalado.
+          # El icono del splash de Android 12 usa el tema Launch, no el tema normal.
+          # Se recortan márgenes uniformes del archivo original antes de ampliar la marca.
           mkdir -p android/app/src/main/res/drawable-nodpi
-          convert icon-512.png -fuzz 8% -trim +repage -resize 470x470 -gravity center -background none -extent 512x512 PNG32:android/app/src/main/res/drawable-nodpi/barrio_food_splash.png
+          convert icon-512.png -fuzz 8% -trim +repage -resize 500x500 -gravity center -background '#83F000' -extent 512x512 PNG32:android/app/src/main/res/drawable-nodpi/barrio_food_splash.png
 
           mkdir -p android/app/src/main/res/values-v31
           cat > android/app/src/main/res/values-v31/styles.xml <<'EOF'
           <resources>
-            <style name="AppTheme.NoActionBar">
+            <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">
+              <item name="android:windowBackground">#10382e</item>
+              <item name="android:statusBarColor">#10382e</item>
+              <item name="android:windowLightStatusBar">false</item>
+              <item name="android:navigationBarColor">#10382e</item>
+              <item name="android:windowLightNavigationBar">false</item>
+            </style>
+            <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
               <item name="android:windowSplashScreenBackground">#83F000</item>
               <item name="android:windowSplashScreenAnimatedIcon">@drawable/barrio_food_splash</item>
               <item name="android:windowSplashScreenIconBackgroundColor">#83F000</item>
+              <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
             </style>
           </resources>
           EOF
