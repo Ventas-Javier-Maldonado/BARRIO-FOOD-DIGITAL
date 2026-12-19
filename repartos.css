@@ -1,0 +1,40 @@
+
+/* BARRIO FOOD · ACCESO Y SERVICIO DE REPARTOS */
+.delivery-overlay{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:18px;background:rgba(7,25,19,.72);backdrop-filter:blur(5px)}
+.delivery-overlay[hidden]{display:none}
+.delivery-dialog{position:relative;width:min(100%,650px);max-height:min(90vh,850px);overflow:auto;padding:32px;border-radius:18px;background:#fff;color:#18382b;box-shadow:0 24px 70px rgba(0,0,0,.3)}
+.delivery-close{position:absolute;top:14px;right:16px;width:36px;height:36px;border:0;border-radius:50%;background:#eef3ef;color:#214735;font-size:25px;cursor:pointer}
+.delivery-brand{margin-bottom:15px;color:#174b37;font-family:Manrope,sans-serif;font-size:12px;font-weight:900;letter-spacing:1.3px}
+.delivery-brand span{margin-left:7px;color:#6a9e27}
+.delivery-dialog h2{margin:0 35px 8px 0;font-family:Manrope,sans-serif;font-size:25px;line-height:1.2}
+.delivery-lead,.delivery-courier-note{color:#687a70;font-size:13px;line-height:1.6}
+.delivery-login-form,.delivery-request-form{display:grid;gap:13px;margin-top:22px}
+.delivery-login-form label,.delivery-request-form label{display:grid;gap:6px;color:#375446;font-size:12px;font-weight:700}
+.delivery-login-form input,.delivery-request-form input,.delivery-request-form textarea{width:100%;min-height:43px;padding:11px 12px;border:1px solid #d9e3dc;border-radius:8px;background:#fff;color:#193b2c;font:inherit}
+.delivery-request-form textarea{min-height:72px;resize:vertical}
+.delivery-login-form button,.delivery-request-form button,.delivery-service-bottom button{min-height:42px;padding:0 18px;border:0;border-radius:8px;background:#174b37;color:#fff;font-size:11px;font-weight:800;letter-spacing:.5px;cursor:pointer}
+.delivery-login-form button:disabled{opacity:.6;cursor:wait}
+.delivery-message{min-height:20px;margin:12px 0 0;color:#27643f;font-size:12px}
+.delivery-message.is-error{color:#a63832}
+.delivery-workspace{margin-top:18px}
+.delivery-workspace[hidden],.delivery-login-form[hidden]{display:none}
+.delivery-session-head,.delivery-list-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}
+.delivery-session-head h3,.delivery-list-heading h3{margin:4px 0 0;font-family:Manrope,sans-serif;font-size:18px}
+.delivery-role-label{color:#76904d;font-size:9px;font-weight:900;letter-spacing:1px}
+.delivery-session-head button,.delivery-list-heading button,.delivery-service-bottom button.secondary{min-height:34px;padding:0 12px;border:1px solid #d7e2da;border-radius:7px;background:#fff;color:#315844;font-size:10px;font-weight:800;cursor:pointer}
+.delivery-request-form{padding:18px;border:1px solid #e2eae4;border-radius:12px;background:#f8faf8}
+.delivery-request-form h3{margin:0 0 2px;font-family:Manrope,sans-serif;font-size:16px}
+.delivery-list-heading{margin-top:23px}
+.delivery-service-list{display:grid;gap:10px}
+.delivery-service-card{padding:15px;border:1px solid #e3eae5;border-radius:11px;background:#fff}
+.delivery-service-top,.delivery-service-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.delivery-service-top strong{color:#315844;font-size:11px}
+.delivery-service-top span{padding:5px 8px;border-radius:20px;background:#edf4e9;color:#4c712f;font-size:10px;font-weight:800}
+.delivery-service-card h3{margin:12px 0 4px;font-family:Manrope,sans-serif;font-size:16px}
+.delivery-service-card p{margin:4px 0;color:#718076;font-size:11px;line-height:1.5}
+.delivery-service-bottom{margin-top:13px}
+.delivery-service-bottom>strong{font-size:14px;color:#1d4d37}
+.delivery-service-bottom button{min-height:35px;font-size:9px}
+.delivery-empty{padding:22px;border:1px dashed #cbd9ce;border-radius:10px;color:#718076;text-align:center;font-size:12px}
+body.delivery-modal-open{overflow:hidden}
+@media(max-width:520px){.delivery-dialog{padding:25px 18px 20px;border-radius:14px}.delivery-dialog h2{font-size:21px}.delivery-session-head,.delivery-list-heading{align-items:flex-start}.delivery-service-bottom{align-items:flex-start;flex-direction:column}.delivery-service-bottom button{width:100%}}
