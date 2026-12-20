@@ -38,3 +38,7 @@
 .delivery-empty{padding:22px;border:1px dashed #cbd9ce;border-radius:10px;color:#718076;text-align:center;font-size:12px}
 body.delivery-modal-open{overflow:hidden}
 @media(max-width:520px){.delivery-dialog{padding:25px 18px 20px;border-radius:14px}.delivery-dialog h2{font-size:21px}.delivery-session-head,.delivery-list-heading{align-items:flex-start}.delivery-service-bottom{align-items:flex-start;flex-direction:column}.delivery-service-bottom button{width:100%}}
+
+
+/* Acceso a repartos desde navegación móvil */
+#deliveryOpenMobile{display:block;padding:12px 14px;color:inherit;text-decoration:none;font-weight:700}
