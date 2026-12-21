@@ -2290,3 +2290,11 @@ a {
 .promotion-card-disabled {
   cursor: default;
 }
+
+
+/* Ajuste móvil: evitar ampliación automática al escribir en la búsqueda */
+@media (max-width: 760px) {
+  .search-row input {
+    font-size: 16px;
+  }
+}
