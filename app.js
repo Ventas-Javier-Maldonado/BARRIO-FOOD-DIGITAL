@@ -849,8 +849,40 @@
     });
   }
 
+  let refreshInProgress = false;
+
+  async function refreshLiveData() {
+    if (refreshInProgress || !apiUrl || !apiKey || document.visibilityState === "hidden") return;
+    refreshInProgress = true;
+    try {
+      await Promise.all([
+        loadCategories(),
+        loadPublishedRestaurants(),
+        loadActivePromotions()
+      ]);
+    } catch (error) {
+      console.warn("No se pudieron actualizar los datos en vivo:", error);
+    } finally {
+      refreshInProgress = false;
+    }
+  }
+
+  function registerPwa() {
+    if (!("serviceWorker" in navigator) || window.Capacitor) return;
+    navigator.serviceWorker.register("./service-worker.js", { scope: "./" })
+      .then(registration => registration.update())
+      .catch(error => console.warn("No se pudo registrar el modo PWA:", error));
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") refreshLiveData();
+  });
+
+  window.addEventListener("online", refreshLiveData);
+
   async function init() {
     bindEvents();
+    registerPwa();
 
     if (!apiUrl || !apiKey) {
       showToast("Falta configurar la conexión pública de Barrio Food.");
