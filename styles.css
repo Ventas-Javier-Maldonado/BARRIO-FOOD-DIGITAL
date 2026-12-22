@@ -2473,3 +2473,15 @@ a {
   transform: translateY(-2px);
   background: #1b6047;
 }
+
+
+/* Títulos principales: contorno blanco fino y discreto */
+.section-heading h2,
+.city-heading h2,
+.advertise-copy h2 {
+  -webkit-text-stroke: 0.45px rgba(255, 255, 255, 0.92);
+  paint-order: stroke fill;
+  text-shadow:
+    0 0 1px rgba(255, 255, 255, 0.28),
+    0 1px 2px rgba(0, 0, 0, 0.16);
+}
