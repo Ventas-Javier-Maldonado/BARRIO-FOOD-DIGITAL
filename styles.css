@@ -2298,3 +2298,160 @@ a {
     font-size: 16px;
   }
 }
+
+
+/* Selector de ciudades: acabado premium, cálido y divertido */
+.city-section {
+  padding-top: 27px;
+  padding-bottom: 24px;
+}
+.city-panel {
+  position: relative;
+  overflow: hidden;
+  padding: 30px;
+  border: 1px solid rgba(210,244,218,.22);
+  border-radius: 25px;
+  background:
+    radial-gradient(circle at 92% 8%, rgba(131,240,0,.22), transparent 25%),
+    radial-gradient(circle at 5% 100%, rgba(38,115,84,.55), transparent 38%),
+    linear-gradient(135deg, #0b3025, #174b37 58%, #10382e);
+  box-shadow: 0 18px 44px rgba(3,24,17,.24);
+}
+.city-heading {
+  margin-bottom: 22px;
+  text-align: center;
+}
+.city-eyebrow {
+  margin: 0 0 8px;
+  color: #b8f46a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.city-heading h2 {
+  margin: 0;
+  color: #fff;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(23px, 3vw, 32px);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+.city-heading p:last-child {
+  margin: 8px 0 0;
+  color: #d2e5d8;
+  font-size: 13px;
+}
+.city-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.city-card {
+  position: relative;
+  min-height: 116px;
+  padding: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(255,255,255,.15), rgba(255,255,255,.055));
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 8px 20px rgba(0,0,0,.12);
+  transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.city-card::after {
+  position: absolute;
+  width: 86px;
+  height: 86px;
+  right: -28px;
+  top: -35px;
+  border: 1px solid rgba(205,255,147,.24);
+  border-radius: 50%;
+  content: "";
+}
+.city-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(190,255,110,.8);
+  box-shadow: 0 13px 25px rgba(0,0,0,.2);
+}
+.city-card.active {
+  border-color: #b7ff63;
+  background: linear-gradient(145deg, rgba(131,240,0,.32), rgba(255,255,255,.1));
+  box-shadow: 0 0 0 2px rgba(183,255,99,.16), 0 12px 25px rgba(0,0,0,.2);
+}
+.city-card-2 { background: linear-gradient(145deg, rgba(34,111,91,.75), rgba(255,255,255,.07)); }
+.city-card-3 { background: linear-gradient(145deg, rgba(112,91,47,.55), rgba(255,255,255,.07)); }
+.city-card-4 { background: linear-gradient(145deg, rgba(69,83,119,.62), rgba(255,255,255,.07)); }
+.city-card-kicker {
+  color: #c4e7cf;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.city-card strong {
+  position: relative;
+  z-index: 1;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(14px, 1.45vw, 18px);
+  font-weight: 800;
+  line-height: 1.15;
+}
+.city-card-bottom {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #d9e9dd;
+  font-size: 10px;
+  font-weight: 600;
+}
+.city-card-bottom span {
+  color: #c5ff7d;
+  font-size: 17px;
+}
+.city-card-all {
+  border-color: rgba(190,255,110,.45);
+  background: linear-gradient(145deg, #b2f55e, #79c83c);
+  color: #153626;
+}
+.city-card-all .city-card-kicker,
+.city-card-all .city-card-bottom,
+.city-card-all .city-card-bottom span {
+  color: #24452c;
+}
+.city-footnote {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  color: #c8dfd0;
+  font-size: 10px;
+}
+.city-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b5f45b;
+  box-shadow: 0 0 10px rgba(181,244,91,.7);
+}
+@media (max-width: 900px) {
+  .city-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .city-section { padding-top: 17px; padding-bottom: 15px; }
+  .city-panel { padding: 23px 15px 18px; border-radius: 19px; }
+  .city-heading { margin-bottom: 17px; }
+  .city-heading p:last-child { font-size: 11px; }
+  .city-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .city-card { min-height: 102px; padding: 13px 12px; border-radius: 13px; }
+  .city-card-kicker { font-size: 7px; letter-spacing: .7px; }
+  .city-card strong { font-size: 15px; }
+  .city-card-bottom { font-size: 9px; }
+  .city-footnote { font-size: 9px; text-align: center; }
+}
