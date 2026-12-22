@@ -47,12 +47,17 @@ self.addEventListener("fetch", event => {
       url.pathname.includes("/" + table)
     );
 
-  if (isPublicDirectoryData) {
+  const isPublicRestaurantImage =
+    url.hostname.endsWith(".supabase.co") &&
+    url.pathname.includes("/storage/v1/object/public/") &&
+    /\\.(png|jpe?g|webp|avif)$/i.test(url.pathname);
+
+  if (isPublicDirectoryData || isPublicRestaurantImage) {
     event.respondWith((async () => {
       const cache = await caches.open(DATA_CACHE);
       try {
         const response = await fetch(request);
-        if (response && response.ok) {
+        if (response && (response.ok || response.type === "opaque")) {
           await cache.put(request, response.clone());
         }
         return response;
