@@ -2455,3 +2455,21 @@ a {
   .city-card-bottom { font-size: 9px; }
   .city-footnote { font-size: 9px; text-align: center; }
 }
+
+.empty-city-link {
+  display: inline-flex;
+  margin-top: 13px;
+  padding: 10px 15px;
+  border: 1px solid rgba(18,63,50,.25);
+  border-radius: 999px;
+  background: #123f32;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform .2s ease, background .2s ease;
+}
+.empty-city-link:hover {
+  transform: translateY(-2px);
+  background: #1b6047;
+}
