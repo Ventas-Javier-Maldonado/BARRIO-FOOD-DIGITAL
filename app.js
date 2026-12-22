@@ -186,7 +186,8 @@
       return;
     }
 
-    const allCount = state.allRestaurants.length;
+    const cityRestaurants = state.allRestaurants.filter(restaurant => restaurantMatchesCity(restaurant, state.selectedCity));
+    const allCount = cityRestaurants.length;
     const allActive = state.selectedCategory === "";
     const allButton = '<button class="category-chip' + (allActive ? ' active' : '') +
       '" type="button" data-category="">' +
@@ -198,7 +199,7 @@
     elements.categoryList.innerHTML = allButton + state.categories.map(category => {
       const key = String(category.name || "").toLowerCase();
       const photo = categoryPhotos[key] || categoryPhotos["snacks"];
-      const count = state.allRestaurants.filter(restaurant =>
+      const count = cityRestaurants.filter(restaurant =>
         (restaurant.categories || []).some(name =>
           String(name).toLocaleLowerCase("es-MX") === key
         )
