@@ -2551,7 +2551,16 @@ a {
 }
 .section-note,
 .city-heading p:last-child {
+  color: #edf5ee;
   text-shadow: none;
   -webkit-text-stroke: 0;
   opacity: 1;
+}
+.eyebrow-dark {
+  color: #d8efc8;
+  text-shadow: none;
+  -webkit-text-stroke: 0;
+}
+.section-heading h2 {
+  color: #ffffff;
 }
