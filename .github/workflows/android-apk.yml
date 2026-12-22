@@ -16,8 +16,6 @@ on:
       - "service-worker.js"
       - "icon-192.png"
       - "icon-512.png"
-      - "icon-192.png"
-      - "icon-512.png"
       - "images/**"
       - ".github/workflows/android-apk.yml"
 
