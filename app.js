@@ -18,7 +18,8 @@
     toast: document.getElementById("toast"),
     menuToggle: document.getElementById("menuToggle"),
     mobileNav: document.getElementById("mobileNav"),
-    promotionsList: document.getElementById("promotionsList")
+    promotionsList: document.getElementById("promotionsList"),
+    cityList: document.getElementById("cityList")
   };
 
   const state = {
@@ -27,6 +28,7 @@
     restaurants: [],
     allRestaurants: [],
     selectedCategory: "",
+    selectedCity: "",
     userLocation: null,
     map: null,
     markers: [],
@@ -107,6 +109,74 @@
     "cafeterías": "https://raw.githubusercontent.com/rodrigomaldonadophotographer-arch/ELDULCESUE-O-CAFETERIA/main/assets/categorias/1.jpg",
     "repostería": "https://raw.githubusercontent.com/rodrigomaldonadophotographer-arch/ELDULCESUE-O-CAFETERIA/main/assets/categorias/5.jpg"
   };
+
+
+  const cityOptions = [
+    { name: "Tepic", aliases: ["tepic"] },
+    { name: "Puerto Vallarta", aliases: ["puerto vallarta", "vallarta"] },
+    { name: "Compostela", aliases: ["compostela"] },
+    { name: "La Peñita", aliases: ["la penita", "la penita de jaltemba"] },
+    { name: "Guayabitos", aliases: ["guayabitos", "rincon de guayabitos"] },
+    { name: "San Pancho", aliases: ["san pancho", "san francisco"] },
+    { name: "Sayulita", aliases: ["sayulita"] },
+    { name: "Bucerías", aliases: ["bucerias"] },
+    { name: "Mezcales", aliases: ["mezcales", "mezacales"] },
+    { name: "Jarretaderas", aliases: ["jarretaderas"] }
+  ];
+
+  function restaurantMatchesCity(restaurant, cityName) {
+    if (!cityName) return true;
+    const option = cityOptions.find(city => city.name === cityName);
+    if (!option) return true;
+    const city = normalizeSearchText(restaurant.branch?.city || "");
+    return option.aliases.some(alias => city === normalizeSearchText(alias));
+  }
+
+  function renderCities() {
+    if (!elements.cityList) return;
+    const allActive = !state.selectedCity;
+    const cityRestaurants = state.allRestaurants.filter(restaurant => restaurantMatchesCity(restaurant, state.selectedCity));
+    const allCount = cityRestaurants.length;
+    const allButton = '<button class="city-card city-card-all' +
+      (allActive ? ' active' : '') + '" type="button" data-city="">' +
+      '<span class="city-card-kicker">DESCUBRE TODO</span>' +
+      '<strong>Todas las ciudades</strong>' +
+      '<span class="city-card-bottom">' + allCount + ' negocios <span>↗</span></span></button>';
+    elements.cityList.innerHTML = allButton + cityOptions.map((city, index) => {
+      const count = state.allRestaurants.filter(restaurant =>
+        restaurantMatchesCity(restaurant, city.name)
+      ).length;
+      const active = state.selectedCity === city.name;
+      return '<button class="city-card city-card-' + (index % 4 + 1) +
+        (active ? ' active' : '') + '" type="button" data-city="' +
+        escapeHtml(city.name) + '">' +
+        '<span class="city-card-kicker">BARRIO FOOD · DESTINO</span>' +
+        '<strong>' + escapeHtml(city.name) + '</strong>' +
+        '<span class="city-card-bottom">' + count + ' negocios <span>↗</span></span></button>';
+    }).join("");
+    elements.cityList.querySelectorAll("[data-city]").forEach(button => {
+      button.addEventListener("click", () => filterByCity(button.dataset.city || ""));
+    });
+  }
+
+  function filterByCity(cityName) {
+    state.selectedCity = cityName;
+    state.selectedCategory = "";
+    elements.search.value = "";
+    const restaurants = state.allRestaurants.filter(restaurant =>
+      restaurantMatchesCity(restaurant, cityName)
+    );
+    renderCities();
+    renderCategories();
+    renderRestaurants(
+      restaurants,
+      cityName ? "Negocios en " + cityName : "Restaurantes para descubrir",
+      restaurants.length
+        ? restaurants.length + (restaurants.length === 1 ? " negocio" : " negocios")
+        : "Próximamente"
+    );
+    document.getElementById("resultados")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   function renderCategories() {
     if (!state.categories.length) {
@@ -579,7 +649,7 @@
       const displayedRestaurants = [];
       const foundIds = new Set();
 
-      [...businessMatches, ...menuMatches].forEach(restaurant => {
+      [...businessMatches, ...menuMatches.filter(restaurant => restaurantMatchesCity(restaurant, state.selectedCity))].forEach(restaurant => {
         if (restaurant.id && !foundIds.has(restaurant.id)) {
           foundIds.add(restaurant.id);
           displayedRestaurants.push(restaurant);
@@ -590,7 +660,7 @@
       renderCategories();
       renderRestaurants(
         displayedRestaurants,
-        "Resultados para “" + term + "”",
+        "Resultados para “" + term + "”" + (state.selectedCity ? " en " + state.selectedCity : ""),
         displayedRestaurants.length + (displayedRestaurants.length === 1 ? " resultado" : " resultados")
       );
     } catch (error) {
