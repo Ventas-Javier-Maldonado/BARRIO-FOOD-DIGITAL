@@ -114,24 +114,35 @@
 
 
   const cityOptions = [
-    { name: "Tepic", aliases: ["tepic"] },
-    { name: "Puerto Vallarta", aliases: ["puerto vallarta", "vallarta"] },
-    { name: "Compostela", aliases: ["compostela"] },
-    { name: "La Peñita", aliases: ["la penita", "la penita de jaltemba"] },
-    { name: "Guayabitos", aliases: ["guayabitos", "rincon de guayabitos"] },
-    { name: "San Pancho", aliases: ["san pancho", "san francisco"] },
-    { name: "Sayulita", aliases: ["sayulita"] },
-    { name: "Bucerías", aliases: ["bucerias"] },
-    { name: "Mezcales", aliases: ["mezcales", "mezacales"] },
-    { name: "Jarretaderas", aliases: ["jarretaderas"] }
+    { name: "Tepic", aliases: ["tepic"], latitude: 21.5042, longitude: -104.8946 },
+    { name: "Puerto Vallarta", aliases: ["puerto vallarta", "vallarta"], latitude: 20.6534, longitude: -105.2253 },
+    { name: "Compostela", aliases: ["compostela"], latitude: 21.2377, longitude: -104.9007 },
+    { name: "La Peñita", aliases: ["la penita", "la penita de jaltemba"], latitude: 21.0433, longitude: -105.2490 },
+    { name: "Guayabitos", aliases: ["guayabitos", "rincon de guayabitos"], latitude: 21.0260, longitude: -105.2700 },
+    { name: "San Pancho", aliases: ["san pancho", "san francisco"], latitude: 20.9009, longitude: -105.4120 },
+    { name: "Sayulita", aliases: ["sayulita"], latitude: 20.8694, longitude: -105.4400 },
+    { name: "Bucerías", aliases: ["bucerias"], latitude: 20.7560, longitude: -105.3340 },
+    { name: "Mezcales", aliases: ["mezcales", "mezacales"], latitude: 20.7310, longitude: -105.2860 },
+    { name: "Jarretaderas", aliases: ["jarretaderas"], latitude: 20.6920, longitude: -105.2550 },
+    { name: "Ecoterra Paraíso", aliases: ["ecoterra paraiso", "ecoterra"], latitude: 20.74997, longitude: -105.16292 }
   ];
 
   function restaurantMatchesCity(restaurant, cityName) {
     if (!cityName) return true;
     const option = cityOptions.find(city => city.name === cityName);
     if (!option) return true;
-    const city = normalizeSearchText(restaurant.branch?.city || "");
-    return option.aliases.some(alias => city === normalizeSearchText(alias));
+    const branch = restaurant.branch || {};
+    const locationText = normalizeSearchText([
+      branch.city, branch.neighborhood, branch.name, branch.address
+    ].filter(Boolean).join(" "));
+    return option.aliases.some(alias => {
+      const normalizedAlias = normalizeSearchText(alias);
+      return normalizedAlias.split(" ").every(word => locationText.includes(word));
+    });
+  }
+
+  function selectedCityOption() {
+    return cityOptions.find(city => city.name === state.selectedCity) || null;
   }
 
   function renderCities() {
@@ -175,9 +186,9 @@
       cityName ? "Negocios en " + cityName : "Restaurantes para descubrir",
       restaurants.length
         ? restaurants.length + (restaurants.length === 1 ? " negocio" : " negocios")
-        : "Próximamente"
+        : "Zona en expansión"
     );
-    document.getElementById("resultados")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("mapa")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function renderCategories() {
@@ -425,10 +436,13 @@
       elements.restaurantList.innerHTML = `
         <div class="empty-state">
           <span class="empty-icon">B</span>
-          <h3>${state.selectedCategory ? "Aún no hay lugares en esta categoría" : "No encontramos resultados publicados"}</h3>
-          <p>${state.selectedCategory
-            ? "Estamos incorporando más negocios a esta sección. Por ahora puedes explorar otra categoría."
-            : "Prueba con otro platillo o categoría. Aquí aparecerán los restaurantes publicados y las fichas de muestra."}</p>
+          <h3>${state.selectedCity ? "¡Estamos llegando a " + escapeHtml(state.selectedCity) + "!" : (state.selectedCategory ? "Aún no hay lugares en esta categoría" : "No encontramos resultados publicados")}</h3>
+          <p>${state.selectedCity
+            ? "Esta zona ya está en el mapa de Barrio Food. Muy pronto encontrarás aquí negocios locales, menús y promociones."
+            : (state.selectedCategory
+              ? "Estamos incorporando más negocios a esta sección. Por ahora puedes explorar otra categoría."
+              : "Prueba con otro platillo o categoría. Aquí aparecerán los restaurantes publicados y las fichas de muestra.")}</p>
+          ${state.selectedCity ? '<a class="empty-city-link" href="#anuncia">¿Tienes un negocio en esta zona? Súmate a Barrio Food</a>' : ""}
         </div>
       `;
     } else {
@@ -689,6 +703,14 @@
     state.markers = [];
 
     const bounds = [];
+    const selectedArea = selectedCityOption();
+
+    if (selectedArea) {
+      const areaMarker = L.marker([selectedArea.latitude, selectedArea.longitude]).addTo(state.map);
+      areaMarker.bindPopup("<strong>" + escapeHtml(selectedArea.name) + "</strong><br>Zona Barrio Food<br><span>Estamos sumando negocios a esta comunidad.</span>");
+      state.markers.push(areaMarker);
+      bounds.push([selectedArea.latitude, selectedArea.longitude]);
+    }
 
     restaurants.forEach(restaurant => {
       const branch = restaurant.branch || {};
@@ -723,8 +745,13 @@
       elements.mapCaption.textContent = "Mostrando " + bounds.length +
         (bounds.length === 1 ? " ubicación publicada." : " ubicaciones publicadas.");
     } else {
-      state.map.setView([20.6534, -105.2253], 13);
-      elements.mapCaption.textContent = "Aún no hay restaurantes publicados para mostrar en el mapa.";
+      if (selectedArea) {
+        state.map.setView([selectedArea.latitude, selectedArea.longitude], 14);
+        elements.mapCaption.textContent = "Este es " + selectedArea.name + ". Todavía no hay negocios publicados aquí; pronto podrás descubrir los comercios de esta zona.";
+      } else {
+        state.map.setView([20.6534, -105.2253], 10);
+        elements.mapCaption.textContent = "Elige una ciudad para ver su ubicación y los negocios publicados en esa zona.";
+      }
     }
 
     window.setTimeout(() => state.map.invalidateSize(), 100);
