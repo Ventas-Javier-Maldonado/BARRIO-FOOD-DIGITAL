@@ -703,6 +703,7 @@
     state.markers = [];
 
     const bounds = [];
+    let restaurantMarkerCount = 0;
     const selectedArea = selectedCityOption();
 
     if (selectedArea) {
@@ -734,24 +735,24 @@
       );
 
       state.markers.push(marker);
+      restaurantMarkerCount += 1;
       bounds.push([latitude, longitude]);
     });
 
-    if (bounds.length > 0) {
+    if (restaurantMarkerCount > 0) {
       state.map.fitBounds(bounds, {
         padding: [35, 35],
         maxZoom: 15
       });
-      elements.mapCaption.textContent = "Mostrando " + bounds.length +
-        (bounds.length === 1 ? " ubicación publicada." : " ubicaciones publicadas.");
+      elements.mapCaption.textContent = "Mostrando " + restaurantMarkerCount +
+        (restaurantMarkerCount === 1 ? " negocio en " : " negocios en ") +
+        (selectedArea ? selectedArea.name + "." : "el directorio.");
+    } else if (selectedArea) {
+      state.map.setView([selectedArea.latitude, selectedArea.longitude], 14);
+      elements.mapCaption.textContent = "Este es " + selectedArea.name + ". Todavía no hay negocios publicados aquí; pronto podrás descubrir los comercios de esta zona.";
     } else {
-      if (selectedArea) {
-        state.map.setView([selectedArea.latitude, selectedArea.longitude], 14);
-        elements.mapCaption.textContent = "Este es " + selectedArea.name + ". Todavía no hay negocios publicados aquí; pronto podrás descubrir los comercios de esta zona.";
-      } else {
-        state.map.setView([20.6534, -105.2253], 10);
-        elements.mapCaption.textContent = "Elige una ciudad para ver su ubicación y los negocios publicados en esa zona.";
-      }
+      state.map.setView([20.6534, -105.2253], 10);
+      elements.mapCaption.textContent = "Elige una ciudad para ver su ubicación y los negocios publicados en esa zona.";
     }
 
     window.setTimeout(() => state.map.invalidateSize(), 100);
