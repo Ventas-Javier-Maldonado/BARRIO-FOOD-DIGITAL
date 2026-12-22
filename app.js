@@ -280,6 +280,7 @@
           ? '<img class="promotion-card-image" src="' + escapeHtml(image) + '" alt="" loading="lazy">'
           : '<span class="promotion-card-image promotion-card-image-fallback"></span>'}
         <span class="promotion-card-shade"></span>
+        ${safeUrl(restaurant.logo_url) ? '<span class="promotion-card-brand"><img src="' + escapeHtml(safeUrl(restaurant.logo_url)) + '" alt="Logo de ' + escapeHtml(restaurant.name || 'negocio') + '" loading="lazy"></span>' : ''}
         <span class="promotion-card-copy">
           <span class="promotion-card-label">PROMOCIÓN ACTIVA</span>
           <h3>${escapeHtml(promotion.title)}</h3>
@@ -306,7 +307,7 @@
       "destination_url",
       "ends_at",
       "sort_order",
-      "bfd_restaurants(name,bfd_branches(public_menu_url,is_main,is_active))"
+      "bfd_restaurants(name,logo_url,bfd_branches(public_menu_url,is_main,is_active))"
     ].join(",");
 
     const data = await apiRequest(
