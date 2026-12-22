@@ -688,15 +688,22 @@
       return;
     }
 
+    const selectedArea = selectedCityOption();
+    const mapCenter = selectedArea
+      ? [selectedArea.latitude, selectedArea.longitude]
+      : [20.6534, -105.2253];
+
     if (!state.map) {
       state.map = L.map("restaurantMap", {
         scrollWheelZoom: false
-      }).setView([20.6534, -105.2253], 13);
+      }).setView(mapCenter, selectedArea ? 14 : 10);
 
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
         attribution: "&copy; OpenStreetMap"
       }).addTo(state.map);
+    } else if (selectedArea) {
+      state.map.setView(mapCenter, 14);
     }
 
     state.markers.forEach(marker => marker.remove());
@@ -704,21 +711,35 @@
 
     const bounds = [];
     let restaurantMarkerCount = 0;
-    const selectedArea = selectedCityOption();
 
     if (selectedArea) {
-      const areaMarker = L.marker([selectedArea.latitude, selectedArea.longitude]).addTo(state.map);
+      const areaMarker = L.marker(mapCenter).addTo(state.map);
       areaMarker.bindPopup("<strong>" + escapeHtml(selectedArea.name) + "</strong><br>Zona Barrio Food<br><span>Estamos sumando negocios a esta comunidad.</span>");
       state.markers.push(areaMarker);
-      bounds.push([selectedArea.latitude, selectedArea.longitude]);
+      bounds.push(mapCenter);
     }
 
     restaurants.forEach(restaurant => {
       const branch = restaurant.branch || {};
+      if (branch.latitude === null || branch.latitude === undefined ||
+          branch.longitude === null || branch.longitude === undefined ||
+          String(branch.latitude).trim() === "" || String(branch.longitude).trim() === "") {
+        return;
+      }
+
       const latitude = Number(branch.latitude);
       const longitude = Number(branch.longitude);
 
-      if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+      if (!Number.isFinite(latitude) || !Number.isFinite(longitude) ||
+          latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180 ||
+          (latitude === 0 && longitude === 0)) {
+        return;
+      }
+
+      // Evita que coordenadas vacías o mal capturadas alejen el mapa hasta mostrar el mundo.
+      if (selectedArea &&
+          (Math.abs(latitude - selectedArea.latitude) > 0.65 ||
+           Math.abs(longitude - selectedArea.longitude) > 0.65)) {
         return;
       }
 
@@ -740,22 +761,29 @@
     });
 
     if (restaurantMarkerCount > 0) {
-      state.map.fitBounds(bounds, {
-        padding: [35, 35],
-        maxZoom: 15
-      });
+      if (selectedArea) {
+        state.map.fitBounds(bounds, {
+          padding: [35, 35],
+          maxZoom: 14
+        });
+      } else {
+        state.map.fitBounds(bounds, {
+          padding: [35, 35],
+          maxZoom: 15
+        });
+      }
       elements.mapCaption.textContent = "Mostrando " + restaurantMarkerCount +
         (restaurantMarkerCount === 1 ? " negocio en " : " negocios en ") +
         (selectedArea ? selectedArea.name + "." : "el directorio.");
     } else if (selectedArea) {
-      state.map.setView([selectedArea.latitude, selectedArea.longitude], 14);
+      state.map.setView(mapCenter, 14);
       elements.mapCaption.textContent = "Este es " + selectedArea.name + ". Todavía no hay negocios publicados aquí; pronto podrás descubrir los comercios de esta zona.";
     } else {
       state.map.setView([20.6534, -105.2253], 10);
       elements.mapCaption.textContent = "Elige una ciudad para ver su ubicación y los negocios publicados en esa zona.";
     }
 
-    window.setTimeout(() => state.map.invalidateSize(), 100);
+    window.setTimeout(() => state.map.invalidateSize(), 250);
   }
 
   function requestLocation() {
