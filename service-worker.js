@@ -50,7 +50,7 @@ self.addEventListener("fetch", event => {
   const isPublicRestaurantImage =
     url.hostname.endsWith(".supabase.co") &&
     url.pathname.includes("/storage/v1/object/public/") &&
-    /\\.(png|jpe?g|webp|avif)$/i.test(url.pathname);
+    /\.(png|jpe?g|webp|avif)$/i.test(url.pathname);
 
   if (isPublicDirectoryData || isPublicRestaurantImage) {
     event.respondWith((async () => {
