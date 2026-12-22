@@ -2564,3 +2564,90 @@ a {
 .section-heading h2 {
   color: #ffffff;
 }
+
+
+/* BARRIO FOOD · PROMOCIONES VERTICALES Y TEXTO LEGIBLE */
+.promotions-list {
+  align-items: stretch;
+}
+.promotion-card {
+  width: 252px;
+  min-width: 252px;
+  height: 360px;
+  border-radius: 17px;
+  background: #10382e;
+}
+.promotion-card-image {
+  object-position: center;
+}
+.promotion-card-shade {
+  background: linear-gradient(180deg, rgba(6,25,18,.04) 20%, rgba(6,25,18,.18) 42%, rgba(6,25,18,.94) 100%);
+}
+.promotion-card-brand {
+  top: 13px;
+  right: 13px;
+  width: 58px;
+  height: 58px;
+  border: 2px solid rgba(255,255,255,.94);
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 4px 15px rgba(0,0,0,.24);
+}
+.promotion-card-brand img {
+  padding: 5px;
+  object-fit: contain;
+}
+.promotion-card-copy {
+  inset: auto 16px 17px;
+  padding: 0;
+}
+.promotion-card-label {
+  margin-bottom: 9px;
+}
+.promotion-card-copy h3 {
+  color: #ffffff;
+  font-size: 18px;
+  line-height: 1.2;
+  text-shadow: 0 2px 8px rgba(0,0,0,.5);
+}
+.promotion-card-copy p {
+  color: #f4f8f4;
+  font-size: 11px;
+  line-height: 1.5;
+  text-shadow: 0 1px 5px rgba(0,0,0,.6);
+}
+.section-heading h2,
+.city-heading h2,
+.advertise-copy h2 {
+  -webkit-text-stroke: 0;
+  paint-order: normal;
+  text-shadow: 0 1px 2px rgba(0,0,0,.18);
+}
+.section-note,
+.city-heading p:last-child,
+.eyebrow-dark {
+  color: #f2f7f2;
+  -webkit-text-stroke: 0;
+  text-shadow: 0 1px 3px rgba(0,0,0,.5);
+  opacity: 1;
+}
+.city-heading p:last-child {
+  color: #e7f1e9;
+}
+.eyebrow-dark {
+  color: #c9f18d;
+}
+@media (max-width: 620px) {
+  .promotion-card {
+    width: 252px;
+    min-width: 252px;
+    height: 360px;
+  }
+  .promotion-card-brand {
+    width: 54px;
+    height: 54px;
+  }
+  .promotion-card-copy h3 {
+    font-size: 17px;
+  }
+}
