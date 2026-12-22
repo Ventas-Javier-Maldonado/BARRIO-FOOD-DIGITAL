@@ -12,6 +12,10 @@ on:
       - "styles.css"
       - "app.js"
       - "config.js"
+      - "manifest.json"
+      - "service-worker.js"
+      - "icon-192.png"
+      - "icon-512.png"
       - "icon-192.png"
       - "icon-512.png"
       - "images/**"
@@ -53,7 +57,7 @@ jobs:
       - name: Preparar proyecto web para Android
         run: |
           mkdir -p www
-          cp index.html styles.css app.js config.js www/
+          cp index.html styles.css app.js config.js manifest.json service-worker.js icon-192.png icon-512.png www/
           cp -R images www/images
           test -f www/images/banner-barrio-food.png
           test -f www/images/logo-flotante.png
