@@ -19,6 +19,7 @@
     menuToggle: document.getElementById("menuToggle"),
     mobileNav: document.getElementById("mobileNav"),
     promotionsList: document.getElementById("promotionsList"),
+    cityList: document.getElementById("cityList"),
     cityList: document.getElementById("cityList")
   };
 
@@ -28,6 +29,7 @@
     restaurants: [],
     allRestaurants: [],
     selectedCategory: "",
+    selectedCity: "",
     selectedCity: "",
     userLocation: null,
     map: null,
@@ -222,23 +224,17 @@
 
   function filterByCategory(categoryName) {
     state.selectedCategory = categoryName;
-
-    const restaurants = categoryName
-      ? state.allRestaurants.filter(restaurant =>
-          (restaurant.categories || []).some(name =>
-            String(name).toLocaleLowerCase("es-MX") ===
-            categoryName.toLocaleLowerCase("es-MX")
-          )
-        )
-      : state.allRestaurants.slice();
-
+    const restaurants = state.allRestaurants.filter(restaurant =>
+      restaurantMatchesCity(restaurant, state.selectedCity) &&
+      (!categoryName || (restaurant.categories || []).some(name =>
+        String(name).toLocaleLowerCase("es-MX") === categoryName.toLocaleLowerCase("es-MX")
+      ))
+    );
     renderCategories();
     renderRestaurants(
       restaurants,
-      categoryName ? "Lugares de " + categoryName : "Restaurantes para descubrir",
-      restaurants.length
-        ? restaurants.length + (restaurants.length === 1 ? " lugar" : " lugares")
-        : "Aún sin lugares"
+      categoryName ? "Lugares de " + categoryName + (state.selectedCity ? " en " + state.selectedCity : "") : (state.selectedCity ? "Negocios en " + state.selectedCity : "Restaurantes para descubrir"),
+      restaurants.length ? restaurants.length + (restaurants.length === 1 ? " lugar" : " lugares") : "Aún sin lugares"
     );
   }
 
@@ -470,13 +466,13 @@
       .map(row => normalizeRestaurant(row))
       .filter(item => item.branch);
     state.selectedCategory = "";
+    renderCities();
     renderCategories();
+    const initialRestaurants = state.allRestaurants.filter(restaurant => restaurantMatchesCity(restaurant, state.selectedCity));
     renderRestaurants(
-      state.allRestaurants,
-      "Restaurantes para descubrir",
-      state.allRestaurants.length
-        ? state.allRestaurants.length + " lugares"
-        : "Directorio en crecimiento"
+      initialRestaurants,
+      state.selectedCity ? "Negocios en " + state.selectedCity : "Restaurantes para descubrir",
+      initialRestaurants.length ? initialRestaurants.length + " lugares" : "Directorio en crecimiento"
     );
   }
 
@@ -627,7 +623,7 @@
 
     try {
       const businessMatches = state.allRestaurants.filter(restaurant =>
-        matchesRestaurantSearch(restaurant, term)
+        restaurantMatchesCity(restaurant, state.selectedCity) && matchesRestaurantSearch(restaurant, term)
       );
 
       let menuMatches = [];
