@@ -2651,3 +2651,89 @@ a {
     font-size: 17px;
   }
 }
+
+
+/* Fichas completas de promociones: precios y accesos directos */
+.promotion-card-detail {
+  height: 340px;
+  min-height: 340px;
+}
+.promotion-card-detail .promotion-card-copy {
+  inset: auto 16px 14px;
+}
+.promotion-card-detail .promotion-card-copy h3 {
+  font-size: 18px;
+}
+.promotion-card-detail .promotion-restaurant-name {
+  margin-top: 4px;
+  font-weight: 800;
+}
+.promotion-card-detail .promotion-description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.35;
+}
+.promotion-pricing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px 12px;
+  margin-top: 7px;
+}
+.promotion-price {
+  color: #d7ff91;
+  font-family: "Manrope", sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+}
+.promotion-regular-price,
+.promotion-validity {
+  color: #e4eee7;
+  font-size: 10px;
+}
+.promotion-regular-price {
+  text-decoration: line-through;
+}
+.promotion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+.promotion-action {
+  min-height: 34px;
+  padding: 9px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+}
+.promotion-action-whatsapp {
+  background: #b8f45a;
+  color: #10382e;
+}
+.promotion-action-menu {
+  border: 1px solid rgba(255,255,255,.75);
+  background: rgba(16,56,46,.7);
+  color: #fff;
+}
+.promotion-action-disabled {
+  border: 1px solid rgba(255,255,255,.35);
+  color: #e4eee7;
+}
+@media (max-width: 620px) {
+  .promotion-card-detail {
+    height: 350px;
+    min-height: 350px;
+  }
+  .promotion-action {
+    font-size: 8px;
+  }
+}
