@@ -27,7 +27,7 @@
         <a href="#resultados">Restaurantes</a>
         <a href="#mapa">Mapa</a>
         <a href="#anuncia">Anúnciate</a>
-      <a href="#" id="deliveryOpenLink">Repartos</a>
+      <a href="#solicitar-repartidor" id="deliveryOpenLink">Solicitar repartidor</a>
       </nav>
     </div>
     <nav class="mobile-nav" id="mobileNav" aria-label="Menú móvil" hidden>
@@ -35,7 +35,7 @@
       <a href="#resultados">Restaurantes</a>
       <a href="#mapa">Mapa</a>
       <a href="#anuncia">Anúnciate</a>
-      <a href="#" id="deliveryOpenMobile">Repartos / Acceso repartidor</a>
+      <a href="#solicitar-repartidor" id="deliveryOpenMobile">Solicitar repartidor</a>
     </nav>
   </header>
 
@@ -182,19 +182,23 @@
 
 
 
-  <section class="delivery-overlay" id="deliveryOverlay" hidden aria-label="Servicio de repartos">
+  <section class="delivery-overlay" id="deliveryOverlay" hidden aria-label="Solicitar un repartidor">
     <div class="delivery-dialog" role="dialog" aria-modal="true" aria-labelledby="deliveryTitle">
       <button class="delivery-close" id="deliveryClose" type="button" aria-label="Cerrar">×</button>
       <div class="delivery-brand">BARRIO FOOD <span>REPARTOS</span></div>
-      <h2 id="deliveryTitle">Acceso al servicio de repartos</h2>
-      <p class="delivery-lead">Ingresa con la cuenta que te proporcionó la administración de Barrio Food.</p>
-      <form id="deliveryLoginForm" class="delivery-login-form">
-        <label>Correo electrónico<input id="deliveryEmail" type="email" autocomplete="username" required></label>
-        <label>Contraseña<input id="deliveryPassword" type="password" autocomplete="current-password" required></label>
-        <button type="submit" id="deliveryLoginButton">ENTRAR</button>
+      <h2 id="deliveryTitle">Solicita un repartidor</h2>
+      <p class="delivery-lead">Publica tu solicitud desde Barrio Food. Los repartidores disponibles podrán verla y responder.</p>
+      <form id="deliveryRequestForm" class="delivery-request-form">
+        <label>Nombre completo<input name="customer_name" type="text" autocomplete="name" maxlength="100" required placeholder="Tu nombre"></label>
+        <label>Teléfono de contacto<input name="customer_phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="10 dígitos con lada"></label>
+        <label>Dirección de entrega<input name="destination" type="text" autocomplete="street-address" maxlength="240" required placeholder="Calle, número, colonia y referencias"></label>
+        <label>Zona o colonia<input name="zone" type="text" maxlength="120" placeholder="Ej. Centro, Versalles, Las Juntas"></label>
+        <label>Indicaciones adicionales<textarea name="details" maxlength="1000" placeholder="Qué necesitas transportar y referencias para localizarte"></textarea></label>
+        <label>Pago sugerido (MXN)<input name="offered_amount" type="number" min="0" max="5000" step="1" value="60" required></label>
+        <button type="submit" id="deliveryRequestButton">PUBLICAR SOLICITUD</button>
       </form>
-      <p class="delivery-message" id="deliveryMessage" role="status"></p>
-      <div class="delivery-workspace" id="deliveryWorkspace" hidden></div>
+      <p class="delivery-message" id="deliveryMessage" role="status" aria-live="polite"></p>
+      <p class="delivery-lead">¿Eres repartidor o trabajas en un restaurante? <a id="deliveryAccountLink" href="https://ventasrodrigomaldonado-ux.github.io/BARRIO-FOOD-REPARTO/" target="_blank" rel="noopener">Entra al módulo de Reparto</a>.</p>
     </div>
   </section>
 
