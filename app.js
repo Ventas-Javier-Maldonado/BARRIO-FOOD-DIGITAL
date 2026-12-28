@@ -19,7 +19,6 @@
     menuToggle: document.getElementById("menuToggle"),
     mobileNav: document.getElementById("mobileNav"),
     promotionsList: document.getElementById("promotionsList"),
-    cityList: document.getElementById("cityList"),
     cityList: document.getElementById("cityList")
   };
 
@@ -29,7 +28,6 @@
     restaurants: [],
     allRestaurants: [],
     selectedCategory: "",
-    selectedCity: "",
     selectedCity: "",
     userLocation: null,
     map: null,
@@ -394,6 +392,7 @@
     const logo = safeUrl(restaurant.logo);
     const menuUrl = safeUrl(branch.menuUrl);
     const description = restaurant.description || restaurant.name;
+    const location = [branch.neighborhood, branch.city, branch.state].filter(Boolean).join(" · ");
     const distance = formatDistance(restaurant.distance);
     const initials = restaurant.name
       ? restaurant.name.trim().split(/\s+/).slice(0, 2).map(word => word.charAt(0)).join("").toUpperCase()
@@ -418,9 +417,10 @@
             <p class="restaurant-category">${escapeHtml(restaurant.category || "Restaurante")}</p>
             <h3>${escapeHtml(restaurant.name)}</h3>
             <p class="restaurant-description">${escapeHtml(description)}</p>
+            ${location ? '<p class="restaurant-description">' + escapeHtml(location) + '</p>' : ""}
             ${distance ? '<span class="distance-label">' + escapeHtml(distance) + " de ti</span>" : ""}
             ${menuUrl
-              ? '<a class="menu-link" href="' + escapeHtml(menuUrl) + '" target="_self">' + escapeHtml(menuLabel) + '</a>'
+              ? '<a class="menu-link" href="' + escapeHtml(menuUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(menuLabel) + '</a>'
               : '<span class="distance-label">Menú no disponible</span>'}
           </div>
         </div>
