@@ -1,4 +1,4 @@
-const CACHE_VERSION = "barrio-food-pwa-v1";
+const CACHE_VERSION = "barrio-food-pwa-v2";
 const SHELL_CACHE = CACHE_VERSION + "-shell";
 const DATA_CACHE = CACHE_VERSION + "-public-data";
 const SHELL_FILES = [
@@ -6,6 +6,8 @@ const SHELL_FILES = [
   "./index.html",
   "./styles.css",
   "./app.js",
+  "./repartos.js",
+  "./repartos.css",
   "./config.js",
   "./manifest.json",
   "./icon-192.png",
