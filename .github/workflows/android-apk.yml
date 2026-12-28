@@ -126,6 +126,46 @@ jobs:
           </resources>
           EOF
 
+      - name: Fijar identidad de Barrio Food en Android
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          android_ns = "http://schemas.android.com/apk/res/android"
+          ET.register_namespace("android", android_ns)
+
+          strings_path = Path("android/app/src/main/res/values/strings.xml")
+          strings_path.parent.mkdir(parents=True, exist_ok=True)
+          if strings_path.exists():
+              strings_tree = ET.parse(strings_path)
+              strings_root = strings_tree.getroot()
+          else:
+              strings_root = ET.Element("resources")
+              strings_tree = ET.ElementTree(strings_root)
+
+          app_name = strings_root.find("string[@name='app_name']")
+          if app_name is None:
+              app_name = ET.SubElement(strings_root, "string", {"name": "app_name"})
+          app_name.text = "Barrio Food"
+          strings_tree.write(strings_path, encoding="utf-8", xml_declaration=True)
+
+          manifest_path = Path("android/app/src/main/AndroidManifest.xml")
+          manifest_tree = ET.parse(manifest_path)
+          manifest_root = manifest_tree.getroot()
+          application = manifest_root.find("application")
+          if application is None:
+              raise SystemExit("No se encontró el nodo application del manifiesto")
+          application.set("{" + android_ns + "}label", "@string/app_name")
+          application.set("{" + android_ns + "}icon", "@mipmap/ic_launcher")
+          application.set("{" + android_ns + "}roundIcon", "@mipmap/ic_launcher_round")
+          manifest_tree.write(manifest_path, encoding="utf-8", xml_declaration=True)
+          PY
+
+          grep -q 'applicationId "mx.barriodigital.food"' android/app/build.gradle
+          test -s android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          test -s android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
+
       - name: Preparar firma de distribución
         run: |
           test -n "$ANDROID_KEYSTORE_BASE64"
