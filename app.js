@@ -97,6 +97,30 @@
       : (distance / 1000).toFixed(1) + " km";
   }
 
+  function calculateDistanceMeters(latitude, longitude, userLocation) {
+    if (!userLocation) return null;
+
+    const lat = Number(latitude);
+    const lng = Number(longitude);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng) ||
+        lat < -90 || lat > 90 || lng < -180 || lng > 180 ||
+        (lat === 0 && lng === 0)) {
+      return null;
+    }
+
+    const toRadians = degrees => degrees * Math.PI / 180;
+    const earthRadiusMeters = 6371000;
+    const latitudeDelta = toRadians(lat - userLocation.latitude);
+    const longitudeDelta = toRadians(lng - userLocation.longitude);
+    const startLatitude = toRadians(userLocation.latitude);
+    const endLatitude = toRadians(lat);
+    const a = Math.sin(latitudeDelta / 2) ** 2 +
+      Math.cos(startLatitude) * Math.cos(endLatitude) *
+      Math.sin(longitudeDelta / 2) ** 2;
+
+    return 2 * earthRadiusMeters * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
   const categoryPhotos = {
     "mariscos": "https://images.unsplash.com/photo-1761314036709-f6f68a3d7cf1?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=80&w=600",
     "snacks": "https://img0.didiglobal.com/static/soda_public/img_af13b09e653e484032afc7304d516732.jpeg4_3",
@@ -429,7 +453,28 @@
   }
 
   function renderRestaurants(restaurants, title, countText) {
-    state.restaurants = restaurants;
+    const orderedRestaurants = restaurants.map(restaurant => {
+      const branch = restaurant.branch || {};
+      const distance = calculateDistanceMeters(
+        branch.latitude,
+        branch.longitude,
+        state.userLocation
+      );
+      return {
+        ...restaurant,
+        distance: distance === null ? restaurant.distance : distance
+      };
+    });
+
+    if (state.userLocation) {
+      orderedRestaurants.sort((a, b) => {
+        const distanceA = Number.isFinite(Number(a.distance)) ? Number(a.distance) : Infinity;
+        const distanceB = Number.isFinite(Number(b.distance)) ? Number(b.distance) : Infinity;
+        return distanceA - distanceB;
+      });
+    }
+
+    state.restaurants = orderedRestaurants;
     elements.resultsTitle.textContent = title;
     elements.resultsCount.textContent = countText;
 
@@ -447,10 +492,10 @@
         </div>
       `;
     } else {
-      elements.restaurantList.innerHTML = restaurants.map(restaurantCard).join("");
+      elements.restaurantList.innerHTML = orderedRestaurants.map(restaurantCard).join("");
     }
 
-    updateMap(restaurants);
+    updateMap(orderedRestaurants);
   }
 
   async function loadCategories() {
@@ -809,7 +854,12 @@
         if (elements.search.value.trim()) {
           searchRestaurants();
         } else {
-          showToast("Ubicación activada. Busca un platillo para ver los lugares más cercanos.");
+          renderRestaurants(
+            state.restaurants,
+            elements.resultsTitle.textContent,
+            elements.resultsCount.textContent
+          );
+          showToast("Ubicación activada. Los negocios se ordenaron por cercanía.");
         }
       },
       () => {
