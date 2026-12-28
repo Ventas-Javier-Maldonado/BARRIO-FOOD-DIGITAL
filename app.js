@@ -100,6 +100,11 @@
   function calculateDistanceMeters(latitude, longitude, userLocation) {
     if (!userLocation) return null;
 
+    if (latitude === null || latitude === undefined || String(latitude).trim() === "" ||
+        longitude === null || longitude === undefined || String(longitude).trim() === "") {
+      return null;
+    }
+
     const lat = Number(latitude);
     const lng = Number(longitude);
     if (!Number.isFinite(lat) || !Number.isFinite(lng) ||
@@ -468,8 +473,10 @@
 
     if (state.userLocation) {
       orderedRestaurants.sort((a, b) => {
-        const distanceA = Number.isFinite(Number(a.distance)) ? Number(a.distance) : Infinity;
-        const distanceB = Number.isFinite(Number(b.distance)) ? Number(b.distance) : Infinity;
+        const distanceA = a.distance !== null && a.distance !== undefined &&
+          Number.isFinite(Number(a.distance)) ? Number(a.distance) : Infinity;
+        const distanceB = b.distance !== null && b.distance !== undefined &&
+          Number.isFinite(Number(b.distance)) ? Number(b.distance) : Infinity;
         return distanceA - distanceB;
       });
     }
