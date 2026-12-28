@@ -174,29 +174,35 @@
 
   function renderCities() {
     if (!elements.cityList) return;
-    const allActive = !state.selectedCity;
-    const cityRestaurants = state.allRestaurants.filter(restaurant => restaurantMatchesCity(restaurant, state.selectedCity));
-    const allCount = cityRestaurants.length;
-    const allButton = '<button class="city-card city-card-all' +
-      (allActive ? ' active' : '') + '" type="button" data-city="">' +
-      '<span class="city-card-kicker">DESCUBRE TODO</span>' +
-      '<strong>Todas las ciudades</strong>' +
-      '<span class="city-card-bottom">' + allCount + ' negocios <span>↗</span></span></button>';
-    elements.cityList.innerHTML = allButton + cityOptions.map((city, index) => {
-      const count = state.allRestaurants.filter(restaurant =>
-        restaurantMatchesCity(restaurant, city.name)
-      ).length;
-      const active = state.selectedCity === city.name;
-      return '<button class="city-card city-card-' + (index % 4 + 1) +
-        (active ? ' active' : '') + '" type="button" data-city="' +
-        escapeHtml(city.name) + '">' +
-        '<span class="city-card-kicker">BARRIO FOOD · DESTINO</span>' +
-        '<strong>' + escapeHtml(city.name) + '</strong>' +
-        '<span class="city-card-bottom">' + count + ' negocios <span>↗</span></span></button>';
-    }).join("");
-    elements.cityList.querySelectorAll("[data-city]").forEach(button => {
-      button.addEventListener("click", () => filterByCity(button.dataset.city || ""));
-    });
+
+    const allCount = state.allRestaurants.filter(restaurant =>
+      restaurantMatchesCity(restaurant, "")
+    ).length;
+
+    const options = [
+      '<option value="">Todas las ciudades · ' + allCount + ' negocios</option>',
+      ...cityOptions.map(city => {
+        const count = state.allRestaurants.filter(restaurant =>
+          restaurantMatchesCity(restaurant, city.name)
+        ).length;
+        return '<option value="' + escapeHtml(city.name) + '">' +
+          escapeHtml(city.name) + ' · ' + count +
+          (count === 1 ? ' negocio' : ' negocios') + '</option>';
+      })
+    ];
+
+    elements.cityList.innerHTML =
+      '<div class="city-select-wrap">' +
+        '<span class="city-select-icon" aria-hidden="true">⌖</span>' +
+        '<select class="city-select" id="citySelect" aria-label="Selecciona una ciudad">' +
+          options.join("") +
+        '</select>' +
+        '<span class="city-select-chevron" aria-hidden="true">⌄</span>' +
+      '</div>';
+
+    const selector = document.getElementById("citySelect");
+    selector.value = state.selectedCity;
+    selector.addEventListener("change", () => filterByCity(selector.value));
   }
 
   function filterByCity(cityName) {
