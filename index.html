@@ -87,10 +87,10 @@
 
     <section class="category-section section-shell" id="categorias">
       <div class="search-panel" role="search">
-        <label class="search-label" for="dishSearch">BUSCA NEGOCIO, PLATILLO O CATEGORÍA</label>
+        <label class="search-label" for="dishSearch">BUSCA POR RESTAURANTE O TIPO DE COMIDA</label>
         <div class="search-row">
           <span class="search-icon" aria-hidden="true">⌕</span>
-          <input id="dishSearch" type="search" placeholder="Escribe un negocio, platillo o categoría" autocomplete="off">
+          <input id="dishSearch" type="search" placeholder="¿Qué se te antoja para hoy? Mariscos, hamburguesas, tacos, pizzas, snacks, postres, bebidas..." autocomplete="off">
           <button id="searchButton" class="search-button" type="button">BUSCAR</button>
         </div>
         <div class="search-meta">
@@ -98,14 +98,7 @@
           <button id="locationButton" class="location-button" type="button">Usar mi ubicación</button>
         </div>
       </div>
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow eyebrow-dark">EXPLORA A TU MANERA</p>
-          <h2>¿De qué tienes antojo?</h2>
-        </div>
-        <p class="section-note">Elige una categoría o escribe el platillo que buscas.</p>
-      </div>
-      <div class="category-list" id="categoryList" aria-label="Categorías gastronómicas">
+      <div class="category-list" id="categoryList" aria-label="Categorías gastronómicas" hidden>
         <span class="category-loading">Cargando categorías…</span>
       </div>
     </section>
@@ -113,10 +106,9 @@
     <section class="results-section section-shell" id="resultados">
       <div class="section-heading results-heading">
         <div>
-          <p class="eyebrow eyebrow-dark">DESCUBRE LUGARES</p>
-          <h2 id="resultsTitle">Restaurantes para descubrir</h2>
+          <h2 id="resultsTitle">¿Qué se te antoja para comer?</h2>
         </div>
-        <span class="results-count" id="resultsCount">Directorio en crecimiento</span>
+        <span class="results-count" id="resultsCount">Restaurantes disponibles</span>
       </div>
       <div class="results-layout">
         <div class="restaurant-list" id="restaurantList" aria-live="polite">
