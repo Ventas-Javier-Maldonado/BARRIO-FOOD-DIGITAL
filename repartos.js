@@ -39,6 +39,8 @@
     });
   }
 
+  document.getElementById("deliveryPromoButton")?.addEventListener("click", openRequest);
+
   document.getElementById("deliveryClose")?.addEventListener("click", closeRequest);
   overlay.addEventListener("click", event => {
     if (event.target === overlay) closeRequest();
