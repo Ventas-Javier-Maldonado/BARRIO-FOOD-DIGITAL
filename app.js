@@ -299,28 +299,52 @@
       const branches = restaurant.bfd_branches || [];
       const mainBranch = branches.find(branch => branch.is_main && branch.is_active) ||
         branches.find(branch => branch.is_active) || {};
-      const destination = safeUrl(promotion.destination_url) ||
-        safeUrl(mainBranch.public_menu_url);
+      const menuUrl = safeUrl(promotion.menu_url) || safeUrl(mainBranch.public_menu_url) ||
+        safeUrl(promotion.destination_url);
+      const phone = String(restaurant.whatsapp_public || restaurant.phone_public || "")
+        .replace(/[^0-9]/g, "");
+      const orderUrl = phone.length >= 10
+        ? "https://wa.me/" + phone + "?text=" + encodeURIComponent(
+          "Hola, quiero ordenar la promoción " + promotion.title +
+          (promotion.promotional_price !== null && promotion.promotional_price !== undefined
+            ? " por $" + Number(promotion.promotional_price).toFixed(2) + " MXN"
+            : "") + ". ¿Me pueden apoyar?"
+        )
+        : "";
+      const price = promotion.promotional_price !== null && promotion.promotional_price !== undefined
+        ? '<strong class="promotion-price">$' + Number(promotion.promotional_price).toFixed(2) + ' MXN</strong>'
+        : "";
+      const regularPrice = promotion.regular_price !== null && promotion.regular_price !== undefined
+        ? '<span class="promotion-regular-price">Precio normal: $' + Number(promotion.regular_price).toFixed(2) + ' MXN</span>'
+        : "";
+      const conditions = promotion.ends_at
+        ? '<span class="promotion-validity">Vigencia hasta ' + escapeHtml(new Date(promotion.ends_at).toLocaleDateString("es-MX")) + '</span>'
+        : "";
 
-      const cardContent = `
-        ${image
-          ? '<img class="promotion-card-image" src="' + escapeHtml(image) + '" alt="" loading="lazy">'
-          : '<span class="promotion-card-image promotion-card-image-fallback"></span>'}
-        <span class="promotion-card-shade"></span>
-        ${safeUrl(restaurant.logo_url) ? '<span class="promotion-card-brand"><img src="' + escapeHtml(safeUrl(restaurant.logo_url)) + '" alt="Logo de ' + escapeHtml(restaurant.name || 'negocio') + '" loading="lazy"></span>' : ''}
-        <span class="promotion-card-copy">
-          <span class="promotion-card-label">PROMOCIÓN ACTIVA</span>
-          <h3>${escapeHtml(promotion.title)}</h3>
-          <p>${escapeHtml(restaurant.name || "Negocio participante")}${promotion.description ? " · " + escapeHtml(promotion.description) : ""}</p>
-        </span>
+      return `
+        <article class="promotion-card promotion-card-detail">
+          ${image
+            ? '<img class="promotion-card-image" src="' + escapeHtml(image) + '" alt="Promoción de ' + escapeHtml(restaurant.name || "restaurante") + '" loading="lazy">'
+            : '<span class="promotion-card-image promotion-card-image-fallback"></span>'}
+          <span class="promotion-card-shade"></span>
+          <div class="promotion-card-copy">
+            <span class="promotion-card-label">PROMOCIÓN ACTIVA</span>
+            <h3>${escapeHtml(promotion.title)}</h3>
+            <p class="promotion-restaurant-name">${escapeHtml(restaurant.name || "Negocio participante")}</p>
+            ${promotion.description ? '<p class="promotion-description">' + escapeHtml(promotion.description) + '</p>' : ""}
+            <div class="promotion-pricing">${price}${regularPrice}</div>
+            ${conditions}
+            <div class="promotion-actions">
+              ${orderUrl
+                ? '<a class="promotion-action promotion-action-whatsapp" href="' + escapeHtml(orderUrl) + '" target="_blank" rel="noopener noreferrer">ORDENAR POR WHATSAPP</a>'
+                : '<span class="promotion-action promotion-action-disabled">WHATSAPP NO DISPONIBLE</span>'}
+              ${menuUrl
+                ? '<a class="promotion-action promotion-action-menu" href="' + escapeHtml(menuUrl) + '" target="_blank" rel="noopener noreferrer">VER MENÚ DIGITAL</a>'
+                : ""}
+            </div>
+          </div>
+        </article>
       `;
-
-      return destination
-        ? '<a class="promotion-card" href="' + escapeHtml(destination) + '" aria-label="' +
-          escapeHtml(promotion.title + " en " + (restaurant.name || "el restaurante")) + '">' +
-          cardContent + '</a>'
-        : '<article class="promotion-card promotion-card-disabled" aria-label="' +
-          escapeHtml(promotion.title) + '">' + cardContent + '</article>';
     }).join("");
   }
 
@@ -332,9 +356,12 @@
       "description",
       "image_url",
       "destination_url",
+      "menu_url",
+      "promotional_price",
+      "regular_price",
       "ends_at",
       "sort_order",
-      "bfd_restaurants(name,logo_url,bfd_branches(public_menu_url,is_main,is_active))"
+      "bfd_restaurants(name,logo_url,whatsapp_public,phone_public,bfd_branches(public_menu_url,is_main,is_active))"
     ].join(",");
 
     const data = await apiRequest(
