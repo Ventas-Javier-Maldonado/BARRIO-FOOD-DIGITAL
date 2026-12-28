@@ -373,8 +373,8 @@
     const data = await apiRequest(
       "/rest/v1/bfd_promotions?select=" + encodeURIComponent(select) +
       "&is_active=eq.true&starts_at=lte." + encodeURIComponent(now) +
-      "&ends_at=gt." + encodeURIComponent(now) +
-      "&order=sort_order.asc,ends_at.asc"
+      "&or=" + encodeURIComponent("(ends_at.is.null,ends_at.gt." + now + ")") +
+      "&order=sort_order.asc,ends_at.asc.nullslast"
     );
 
     state.promotions = data || [];
