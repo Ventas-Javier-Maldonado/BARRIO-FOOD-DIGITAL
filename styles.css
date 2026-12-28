@@ -2737,3 +2737,69 @@ a {
     font-size: 8px;
   }
 }
+
+
+/* Selector desplegable de ciudad: compacto y adaptable */
+.city-list {
+  display: block;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.city-select-wrap {
+  position: relative;
+  width: 100%;
+}
+.city-select-icon {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 18px;
+  transform: translateY(-50%);
+  color: #c5ff7d;
+  font-size: 23px;
+  pointer-events: none;
+}
+.city-select {
+  width: 100%;
+  min-height: 58px;
+  padding: 0 52px 0 52px;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid rgba(190,255,110,.65);
+  border-radius: 13px;
+  outline: none;
+  background: linear-gradient(135deg, #fafff5, #e9f5df);
+  color: #153626;
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,.13);
+}
+.city-select:focus-visible {
+  outline: 3px solid rgba(197,255,125,.5);
+  outline-offset: 3px;
+}
+.city-select option {
+  background: #ffffff;
+  color: #153626;
+  font-weight: 600;
+}
+.city-select-chevron {
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  transform: translateY(-58%);
+  color: #245b43;
+  font-size: 25px;
+  pointer-events: none;
+}
+@media (max-width: 620px) {
+  .city-list {
+    max-width: none;
+  }
+  .city-select {
+    min-height: 54px;
+    font-size: 14px;
+  }
+}
